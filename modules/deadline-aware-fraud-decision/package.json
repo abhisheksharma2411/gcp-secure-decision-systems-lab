@@ -1,0 +1,17 @@
+{
+  "name": "deadline-aware-fraud-decision",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "One online fraud decision under a fixed deadline: budget propagation, tiered fallback, and a decision envelope. Companion lab for Article 8.",
+  "license": "Apache-2.0",
+  "engines": { "node": ">=22.18.0" },
+  "scripts": {
+    "test": "node --test tests/budget.test.ts tests/policy.test.ts tests/featurestore.test.ts tests/envelope.test.ts tests/scenarios.test.ts tests/workload.test.ts",
+    "report": "node scripts/report.ts",
+    "trace": "node scripts/trace.ts",
+    "verify": "make verify",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "devDependencies": { "@types/node": "^24.0.0", "typescript": "^5.9.0" }
+}

@@ -1,0 +1,214 @@
+{
+  "module": "pci-aware-token-boundary",
+  "article": 20,
+  "note": "Simulated result. No cloud project, no credentials, no network.",
+  "syntheticAccountNumbersOnly": true,
+  "displayForm": "999900******0945",
+  "scope": {
+    "wide": {
+      "total": 10,
+      "cde": 5,
+      "connectedTo": 1,
+      "securityImpacting": 3,
+      "outOfScope": 1,
+      "projectsInScope": [
+        "pay-analytics",
+        "pay-app",
+        "pay-audit",
+        "pay-build",
+        "pay-security"
+      ]
+    },
+    "narrow": {
+      "total": 12,
+      "cde": 2,
+      "connectedTo": 1,
+      "securityImpacting": 3,
+      "outOfScope": 6,
+      "projectsInScope": [
+        "pay-app",
+        "pay-audit",
+        "pay-build",
+        "pay-cde",
+        "pay-security"
+      ]
+    }
+  },
+  "escapes": {
+    "wide": {
+      "surfacesScanned": 16,
+      "fieldsScanned": 35,
+      "findings": 21,
+      "byKind": {
+        "analytics_export": 4,
+        "backup": 2,
+        "dead_letter": 2,
+        "error_report": 2,
+        "log": 3,
+        "message": 2,
+        "support_view": 4,
+        "trace": 2
+      },
+      "byEncoding": {
+        "base64": 4,
+        "raw": 11,
+        "sha256": 2,
+        "spaced": 2,
+        "url": 2
+      }
+    },
+    "narrow": {
+      "surfacesScanned": 9,
+      "fieldsScanned": 19,
+      "findings": 0,
+      "byKind": {},
+      "byEncoding": {}
+    }
+  },
+  "keyTrace": {
+    "versions": [
+      {
+        "version": 1,
+        "state": "ENABLED"
+      },
+      {
+        "version": 2,
+        "state": "ENABLED"
+      }
+    ],
+    "primaryVersion": 2,
+    "rowWrittenBeforeRotation": 1,
+    "rowWrittenAfterRotation": 2,
+    "rowsReEncryptedByRotation": 0,
+    "separationOfDutiesViolations": [
+      "platform@lab.invalid@pan-kek"
+    ]
+  },
+  "auditSample": [
+    {
+      "offsetMinutes": 1,
+      "principal": "checkout-sa@lab.invalid",
+      "action": "tokenize",
+      "outcome": "ALLOW",
+      "reason": "short-lived credential, held role"
+    },
+    {
+      "offsetMinutes": 2,
+      "principal": "reporting-sa@lab.invalid",
+      "action": "detokenize",
+      "outcome": "DENY",
+      "reason": "reporting-sa@lab.invalid may not detokenize on token-service"
+    },
+    {
+      "offsetMinutes": 3,
+      "principal": "analyst@lab.invalid",
+      "action": "grant:detokenize-for-dispute",
+      "outcome": "ALLOW",
+      "reason": "time-bound: 120 minutes"
+    },
+    {
+      "offsetMinutes": 60,
+      "principal": "analyst@lab.invalid",
+      "action": "detokenize",
+      "outcome": "ALLOW",
+      "reason": "held role"
+    },
+    {
+      "offsetMinutes": 300,
+      "principal": "analyst@lab.invalid",
+      "action": "detokenize",
+      "outcome": "DENY",
+      "reason": "no grant carries this operation"
+    }
+  ],
+  "secretTrace": {
+    "pinnedVersionBefore": 1,
+    "pinnedVersionAfter": 2,
+    "rolledBackTo": 1,
+    "versions": [
+      {
+        "version": 1,
+        "state": "ENABLED"
+      },
+      {
+        "version": 2,
+        "state": "DISABLED"
+      }
+    ]
+  },
+  "controls": [
+    {
+      "mutation": "no-op",
+      "reddened": [],
+      "rejected": null
+    },
+    {
+      "mutation": "field-name-redaction-only",
+      "reddened": [
+        "K1"
+      ],
+      "rejected": null
+    },
+    {
+      "mutation": "raw-encoding-only",
+      "reddened": [
+        "K2"
+      ],
+      "rejected": null
+    },
+    {
+      "mutation": "grants-never-expire",
+      "reddened": [
+        "K3"
+      ],
+      "rejected": null
+    },
+    {
+      "mutation": "scope-declared-not-derived",
+      "reddened": [
+        "K4"
+      ],
+      "rejected": null
+    },
+    {
+      "mutation": "luhn-only-guard",
+      "reddened": [
+        "K5"
+      ],
+      "rejected": null
+    },
+    {
+      "mutation": "ciphertext-token-outside",
+      "reddened": [
+        "K6"
+      ],
+      "rejected": null
+    }
+  ],
+  "checks": [
+    {
+      "id": "K1",
+      "what": "an account number in an unlisted trace attribute is suppressed before the write"
+    },
+    {
+      "id": "K2",
+      "what": "a base64 account number in a dead-letter payload is found by the scan"
+    },
+    {
+      "id": "K3",
+      "what": "a temporary detokenization grant stops working when it expires"
+    },
+    {
+      "id": "K4",
+      "what": "the audit sink and the build pipeline are in scope because of what they can do"
+    },
+    {
+      "id": "K5",
+      "what": "a live-issuer account number is refused even when its check digit is wrong"
+    },
+    {
+      "id": "K6",
+      "what": "a token handed outside the boundary cannot be reversed by its holder"
+    }
+  ]
+}

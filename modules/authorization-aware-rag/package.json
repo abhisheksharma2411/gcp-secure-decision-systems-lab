@@ -1,0 +1,18 @@
+{
+  "name": "authorization-aware-rag",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Authorization before retrieval, and an evaluation schema that measures what a post-filter leaks. Companion lab for Article 10.",
+  "license": "Apache-2.0",
+  "engines": { "node": ">=22.18.0" },
+  "scripts": {
+    "test": "node --test tests/authorization.test.ts tests/leakage.test.ts tests/lifecycle.test.ts tests/injection.test.ts tests/citations.test.ts tests/audit.test.ts tests/evaluation.test.ts",
+    "report": "node scripts/report.ts",
+    "schema": "node scripts/export-schema.ts",
+    "probe": "node scripts/probe.ts",
+    "verify": "make verify",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "devDependencies": { "@types/node": "^24.0.0", "typescript": "^5.9.0" }
+}

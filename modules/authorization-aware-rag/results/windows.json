@@ -1,0 +1,50 @@
+[
+  {
+    "scenario": "revocation, streaming index, cache invalidated",
+    "changedAt": 110,
+    "citationWindow": 1,
+    "contentWindow": 1,
+    "probeLimit": 40,
+    "note": "The ACL metadata is rewritten in place; the embedding is untouched."
+  },
+  {
+    "scenario": "revocation, streaming index, cache NOT invalidated",
+    "changedAt": 110,
+    "citationWindow": null,
+    "contentWindow": null,
+    "probeLimit": 40,
+    "note": "The index is correct and the answer is served from memory anyway."
+  },
+  {
+    "scenario": "deletion, streaming index, cache invalidated",
+    "changedAt": 110,
+    "citationWindow": 1,
+    "contentWindow": 1,
+    "probeLimit": 40,
+    "note": "A tombstone hides the chunk from the next query."
+  },
+  {
+    "scenario": "deletion, batch index, no compaction",
+    "changedAt": 110,
+    "citationWindow": 1,
+    "contentWindow": null,
+    "probeLimit": 40,
+    "note": "The tombstone is recorded and the chunk keeps being returned."
+  },
+  {
+    "scenario": "deletion, batch index, compaction at +15, cache not told",
+    "changedAt": 110,
+    "citationWindow": 1,
+    "contentWindow": null,
+    "probeLimit": 40,
+    "note": "Compaction empties the index and nothing evicts the answers already derived from it."
+  },
+  {
+    "scenario": "deletion, batch index, compaction at +15, cache told",
+    "changedAt": 110,
+    "citationWindow": 1,
+    "contentWindow": 15,
+    "probeLimit": 40,
+    "note": "The window is the compaction interval, not the moment of the deletion request."
+  }
+]

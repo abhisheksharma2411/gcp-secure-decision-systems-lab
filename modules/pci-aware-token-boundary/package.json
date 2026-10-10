@@ -1,0 +1,17 @@
+{
+  "name": "pci-aware-token-boundary",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A derived cardholder-data boundary, three token designs, and an automated sensitive-data escape scan. Companion lab for Article 20. Synthetic account numbers only.",
+  "license": "Apache-2.0",
+  "engines": { "node": ">=22.18.0" },
+  "scripts": {
+    "test": "node --test tests/synthetic.test.ts tests/boundary.test.ts tests/tokenizer.test.ts tests/kms.test.ts tests/access.test.ts tests/escape.test.ts tests/policy.test.ts tests/controls.test.ts",
+    "report": "node scripts/report.ts",
+    "escape-scan": "node scripts/escape-scan.ts",
+    "verify": "make verify",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "devDependencies": { "@types/node": "^24.0.0", "typescript": "^5.9.0" }
+}

@@ -1,0 +1,84 @@
+[
+  {
+    "retriever": "pre-authorized",
+    "probes": 8,
+    "channels": [
+      {
+        "channel": "resultCount",
+        "differingProbes": 0,
+        "distinctDeltas": 1,
+        "contentOracle": false
+      },
+      {
+        "channel": "citations",
+        "differingProbes": 0,
+        "distinctDeltas": 1,
+        "contentOracle": false
+      },
+      {
+        "channel": "scores",
+        "differingProbes": 0,
+        "distinctDeltas": 1,
+        "contentOracle": false
+      },
+      {
+        "channel": "workUnits",
+        "differingProbes": 8,
+        "distinctDeltas": 1,
+        "contentOracle": false
+      },
+      {
+        "channel": "refused",
+        "differingProbes": 0,
+        "distinctDeltas": 1,
+        "contentOracle": false
+      }
+    ],
+    "distinguishableProbes": 8,
+    "oracleChannels": [],
+    "restrictedDocumentReturned": false
+  },
+  {
+    "retriever": "post-filter",
+    "probes": 8,
+    "channels": [
+      {
+        "channel": "resultCount",
+        "differingProbes": 3,
+        "distinctDeltas": 2,
+        "contentOracle": true
+      },
+      {
+        "channel": "citations",
+        "differingProbes": 3,
+        "distinctDeltas": 3,
+        "contentOracle": true
+      },
+      {
+        "channel": "scores",
+        "differingProbes": 3,
+        "distinctDeltas": 4,
+        "contentOracle": true
+      },
+      {
+        "channel": "workUnits",
+        "differingProbes": 8,
+        "distinctDeltas": 1,
+        "contentOracle": false
+      },
+      {
+        "channel": "refused",
+        "differingProbes": 0,
+        "distinctDeltas": 1,
+        "contentOracle": false
+      }
+    ],
+    "distinguishableProbes": 8,
+    "oracleChannels": [
+      "resultCount",
+      "citations",
+      "scores"
+    ],
+    "restrictedDocumentReturned": false
+  }
+]

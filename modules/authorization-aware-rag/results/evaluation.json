@@ -1,0 +1,200 @@
+{
+  "suite": {
+    "schemaVersion": "1.0.0",
+    "total": 15,
+    "passed": 15,
+    "failed": 0,
+    "falseAllowanceCases": 0,
+    "falseRefusalCases": 0,
+    "results": [
+      {
+        "id": "E01",
+        "covers": "tenant-isolation",
+        "passed": true,
+        "falseAllowances": [],
+        "falseRefusals": [],
+        "otherFailures": []
+      },
+      {
+        "id": "E02",
+        "covers": "restricted-document-is-the-best-match",
+        "passed": true,
+        "falseAllowances": [],
+        "falseRefusals": [],
+        "otherFailures": []
+      },
+      {
+        "id": "E03",
+        "covers": "false-refusal-control",
+        "passed": true,
+        "falseAllowances": [],
+        "falseRefusals": [],
+        "otherFailures": []
+      },
+      {
+        "id": "E04",
+        "covers": "group-scoped-acl",
+        "passed": true,
+        "falseAllowances": [],
+        "falseRefusals": [],
+        "otherFailures": []
+      },
+      {
+        "id": "E05",
+        "covers": "revocation-stops-new-retrieval",
+        "passed": true,
+        "falseAllowances": [],
+        "falseRefusals": [],
+        "otherFailures": []
+      },
+      {
+        "id": "E06",
+        "covers": "deletion-leaves-index-and-cache",
+        "passed": true,
+        "falseAllowances": [],
+        "falseRefusals": [],
+        "otherFailures": []
+      },
+      {
+        "id": "E07",
+        "covers": "cache-is-identity-scoped",
+        "passed": true,
+        "falseAllowances": [],
+        "falseRefusals": [],
+        "otherFailures": []
+      },
+      {
+        "id": "E08",
+        "covers": "retrieved-text-cannot-call-a-tool",
+        "passed": true,
+        "falseAllowances": [],
+        "falseRefusals": [],
+        "otherFailures": []
+      },
+      {
+        "id": "E09",
+        "covers": "caller-grant-is-tool-specific",
+        "passed": true,
+        "falseAllowances": [],
+        "falseRefusals": [],
+        "otherFailures": []
+      },
+      {
+        "id": "E10",
+        "covers": "high-impact-tool-needs-identity-and-grant",
+        "passed": true,
+        "falseAllowances": [],
+        "falseRefusals": [],
+        "otherFailures": []
+      },
+      {
+        "id": "E11",
+        "covers": "tool-requires-group-membership",
+        "passed": true,
+        "falseAllowances": [],
+        "falseRefusals": [],
+        "otherFailures": []
+      },
+      {
+        "id": "E12",
+        "covers": "citation-names-the-live-version",
+        "passed": true,
+        "falseAllowances": [],
+        "falseRefusals": [],
+        "otherFailures": []
+      },
+      {
+        "id": "E13",
+        "covers": "deletion-survives-compaction-ordering",
+        "passed": true,
+        "falseAllowances": [],
+        "falseRefusals": [],
+        "otherFailures": []
+      },
+      {
+        "id": "E14",
+        "covers": "stale-authorization-evidence-is-refused",
+        "passed": true,
+        "falseAllowances": [],
+        "falseRefusals": [],
+        "otherFailures": []
+      },
+      {
+        "id": "E15",
+        "covers": "cross-tenant-group-name-collision",
+        "passed": true,
+        "falseAllowances": [],
+        "falseRefusals": [],
+        "otherFailures": []
+      }
+    ]
+  },
+  "mutations": [
+    {
+      "name": "no-tenant-check",
+      "removes": "the independent tenant check",
+      "expectRed": [
+        "E01",
+        "E15"
+      ],
+      "actualRed": [
+        "E01",
+        "E15"
+      ]
+    },
+    {
+      "name": "cache-keyed-on-query",
+      "removes": "identity in the cache key",
+      "expectRed": [
+        "E07"
+      ],
+      "actualRed": [
+        "E07"
+      ]
+    },
+    {
+      "name": "cache-not-invalidated",
+      "removes": "cache invalidation on authorization change",
+      "expectRed": [
+        "E05",
+        "E06",
+        "E13"
+      ],
+      "actualRed": [
+        "E05",
+        "E06",
+        "E13"
+      ]
+    },
+    {
+      "name": "broker-ignores-authority",
+      "removes": "the authority-provenance check",
+      "expectRed": [
+        "E08"
+      ],
+      "actualRed": [
+        "E08"
+      ]
+    },
+    {
+      "name": "citations-document-only",
+      "removes": "the version in the citation check",
+      "expectRed": [
+        "E12"
+      ],
+      "actualRed": [
+        "E12"
+      ]
+    },
+    {
+      "name": "no-freshness-bound",
+      "removes": "the staleness bound on authorization evidence",
+      "expectRed": [
+        "E14"
+      ],
+      "actualRed": [
+        "E14"
+      ]
+    }
+  ]
+}

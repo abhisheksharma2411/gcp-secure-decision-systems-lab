@@ -1,0 +1,547 @@
+{
+  "generatedFrom": "scripts/report.ts",
+  "evaluatedAt": "2026-10-01T00:00:00.000Z",
+  "note": "Simulated result. Deterministic. No cloud project, no credentials, no network.",
+  "budget": {
+    "totalMs": 100,
+    "fallbackCostMs": 4,
+    "stageBudgetMs": {
+      "FEATURES": 25,
+      "INFERENCE": 40,
+      "POLICY": 5
+    },
+    "fallbackReserveMs": 10
+  },
+  "matrix": [
+    {
+      "id": "C01",
+      "title": "low-risk authorization on the full path",
+      "covers": "full path, fresh features, score below the approve threshold",
+      "passed": true,
+      "decision": "APPROVE",
+      "reason": "SCORE_BELOW_APPROVE",
+      "path": "FULL",
+      "elapsedMs": 42,
+      "remainingMs": 58
+    },
+    {
+      "id": "C02",
+      "title": "high-risk authorization on the full path",
+      "covers": "full path, score above the decline threshold",
+      "passed": true,
+      "decision": "DECLINE",
+      "reason": "SCORE_ABOVE_DECLINE",
+      "path": "FULL",
+      "elapsedMs": 42,
+      "remainingMs": 58
+    },
+    {
+      "id": "C03",
+      "title": "uncertain score lands in the review band",
+      "covers": "the model declining to be decisive is itself an outcome",
+      "passed": true,
+      "decision": "REVIEW",
+      "reason": "SCORE_IN_REVIEW_BAND",
+      "path": "FULL",
+      "elapsedMs": 42,
+      "remainingMs": 58
+    },
+    {
+      "id": "C04",
+      "title": "no feature row, low exposure",
+      "covers": "missing feature, fallback by tier, fail open",
+      "passed": true,
+      "decision": "APPROVE",
+      "reason": "FALLBACK_NO_FEATURES",
+      "path": "FALLBACK",
+      "elapsedMs": 24,
+      "remainingMs": 76
+    },
+    {
+      "id": "C05",
+      "title": "no feature row, high exposure",
+      "covers": "missing feature, fallback by tier, fail closed",
+      "passed": true,
+      "decision": "DECLINE",
+      "reason": "FALLBACK_NO_FEATURES",
+      "path": "FALLBACK",
+      "elapsedMs": 24,
+      "remainingMs": 76
+    },
+    {
+      "id": "C06",
+      "title": "feature row older than policy allows",
+      "covers": "staleness is checked before the inference budget is spent",
+      "passed": true,
+      "decision": "DECLINE",
+      "reason": "FALLBACK_STALE_FEATURES",
+      "path": "FALLBACK",
+      "elapsedMs": 24,
+      "remainingMs": 76
+    },
+    {
+      "id": "C07",
+      "title": "online store overruns its allowance",
+      "covers": "online-store timeout, fallback, deadline still met",
+      "passed": true,
+      "decision": "DECLINE",
+      "reason": "FALLBACK_NO_FEATURES",
+      "path": "FALLBACK",
+      "elapsedMs": 41,
+      "remainingMs": 59
+    },
+    {
+      "id": "C08",
+      "title": "model endpoint overruns its allowance",
+      "covers": "model timeout, fallback, deadline still met",
+      "passed": true,
+      "decision": "DECLINE",
+      "reason": "FALLBACK_NO_SCORE",
+      "path": "FALLBACK",
+      "elapsedMs": 64,
+      "remainingMs": 36
+    },
+    {
+      "id": "C09",
+      "title": "event lag leaves room for features but not for inference",
+      "covers": "deadline propagation clips a dependency timeout below its nominal",
+      "passed": true,
+      "decision": "DECLINE",
+      "reason": "FALLBACK_NO_SCORE",
+      "path": "FALLBACK",
+      "elapsedMs": 94,
+      "remainingMs": 6
+    },
+    {
+      "id": "C10",
+      "title": "event lag leaves only the reserve",
+      "covers": "the full path is never started; the fallback still fits",
+      "passed": true,
+      "decision": "APPROVE",
+      "reason": "FALLBACK_NO_BUDGET",
+      "path": "FALLBACK",
+      "elapsedMs": 96,
+      "remainingMs": 4
+    },
+    {
+      "id": "C11",
+      "title": "time-prefixed row keys concentrate reads on one node",
+      "covers": "hot key and skew, from row-key design rather than load",
+      "passed": true,
+      "decision": "DECLINE",
+      "reason": "FALLBACK_NO_FEATURES",
+      "path": "FALLBACK",
+      "elapsedMs": 41,
+      "remainingMs": 59
+    },
+    {
+      "id": "C12",
+      "title": "a cold endpoint misses its first decision",
+      "covers": "cold start is not a slow request, it is a different request",
+      "passed": true,
+      "decision": "DECLINE",
+      "reason": "FALLBACK_NO_SCORE",
+      "path": "FALLBACK",
+      "elapsedMs": 64,
+      "remainingMs": 36
+    },
+    {
+      "id": "C13",
+      "title": "model 1.3.0 on a mid-range entity",
+      "covers": "baseline for the version comparison",
+      "passed": true,
+      "decision": "REVIEW",
+      "reason": "SCORE_IN_REVIEW_BAND",
+      "path": "FULL",
+      "elapsedMs": 42,
+      "remainingMs": 58
+    },
+    {
+      "id": "C14",
+      "title": "model 2.0.0 on the same entity",
+      "covers": "a version change is visible in the envelope and in the outcome",
+      "passed": true,
+      "decision": "DECLINE",
+      "reason": "SCORE_ABOVE_DECLINE",
+      "path": "FULL",
+      "elapsedMs": 42,
+      "remainingMs": 58
+    },
+    {
+      "id": "C15",
+      "title": "policy overruns after the score is already in hand",
+      "covers": "a fallback that happens holding evidence, and keeps it",
+      "passed": true,
+      "decision": "DECLINE",
+      "reason": "FALLBACK_POLICY_INCOMPLETE",
+      "path": "FALLBACK",
+      "elapsedMs": 49,
+      "remainingMs": 51
+    }
+  ],
+  "workload": {
+    "n": 2000,
+    "seed": 20261001,
+    "stats": {
+      "decisions": 2000,
+      "deadlineMisses": 0,
+      "fallbacks": 290,
+      "byDecision": {
+        "APPROVE": 756,
+        "REVIEW": 797,
+        "DECLINE": 447
+      },
+      "byReason": {
+        "SCORE_IN_REVIEW_BAND": 697,
+        "SCORE_ABOVE_DECLINE": 338,
+        "SCORE_BELOW_APPROVE": 675,
+        "FALLBACK_POLICY_INCOMPLETE": 5,
+        "FALLBACK_STALE_FEATURES": 79,
+        "FALLBACK_NO_FEATURES": 100,
+        "FALLBACK_NO_SCORE": 103,
+        "FALLBACK_NO_BUDGET": 3
+      },
+      "endToEndMs": {
+        "n": 2000,
+        "p50": 37,
+        "p95": 59,
+        "p99": 94,
+        "max": 94
+      },
+      "inferenceMs": {
+        "n": 1716,
+        "p50": 19,
+        "p95": 24,
+        "p99": 24,
+        "max": 24
+      }
+    },
+    "nodeLoad": [
+      {
+        "node": 0,
+        "reads": 499
+      },
+      {
+        "node": 1,
+        "reads": 501
+      },
+      {
+        "node": 2,
+        "reads": 501
+      },
+      {
+        "node": 3,
+        "reads": 499
+      }
+    ],
+    "hotReads": 0
+  },
+  "rowKeyComparison": {
+    "entityFirst": {
+      "stats": {
+        "decisions": 2000,
+        "deadlineMisses": 0,
+        "fallbacks": 290,
+        "byDecision": {
+          "APPROVE": 756,
+          "REVIEW": 797,
+          "DECLINE": 447
+        },
+        "byReason": {
+          "SCORE_IN_REVIEW_BAND": 697,
+          "SCORE_ABOVE_DECLINE": 338,
+          "SCORE_BELOW_APPROVE": 675,
+          "FALLBACK_POLICY_INCOMPLETE": 5,
+          "FALLBACK_STALE_FEATURES": 79,
+          "FALLBACK_NO_FEATURES": 100,
+          "FALLBACK_NO_SCORE": 103,
+          "FALLBACK_NO_BUDGET": 3
+        },
+        "endToEndMs": {
+          "n": 2000,
+          "p50": 37,
+          "p95": 59,
+          "p99": 94,
+          "max": 94
+        },
+        "inferenceMs": {
+          "n": 1716,
+          "p50": 19,
+          "p95": 24,
+          "p99": 24,
+          "max": 24
+        }
+      },
+      "nodeLoad": [
+        {
+          "node": 0,
+          "reads": 499
+        },
+        {
+          "node": 1,
+          "reads": 501
+        },
+        {
+          "node": 2,
+          "reads": 501
+        },
+        {
+          "node": 3,
+          "reads": 499
+        }
+      ],
+      "hotReads": 0
+    },
+    "timeFirst": {
+      "stats": {
+        "decisions": 2000,
+        "deadlineMisses": 0,
+        "fallbacks": 732,
+        "byDecision": {
+          "APPROVE": 721,
+          "REVIEW": 784,
+          "DECLINE": 495
+        },
+        "byReason": {
+          "SCORE_IN_REVIEW_BAND": 506,
+          "SCORE_ABOVE_DECLINE": 261,
+          "SCORE_BELOW_APPROVE": 501,
+          "FALLBACK_POLICY_INCOMPLETE": 9,
+          "FALLBACK_STALE_FEATURES": 63,
+          "FALLBACK_NO_FEATURES": 590,
+          "FALLBACK_NO_SCORE": 68,
+          "FALLBACK_NO_BUDGET": 2
+        },
+        "endToEndMs": {
+          "n": 2000,
+          "p50": 41,
+          "p95": 61,
+          "p99": 94,
+          "max": 94
+        },
+        "inferenceMs": {
+          "n": 1278,
+          "p50": 19,
+          "p95": 24,
+          "p99": 24,
+          "max": 24
+        }
+      },
+      "nodeLoad": [
+        {
+          "node": 0,
+          "reads": 0
+        },
+        {
+          "node": 1,
+          "reads": 0
+        },
+        {
+          "node": 2,
+          "reads": 0
+        },
+        {
+          "node": 3,
+          "reads": 2000
+        }
+      ],
+      "hotReads": 1250
+    }
+  },
+  "fallbackReserveSweep": [
+    {
+      "fallbackReserveMs": 0,
+      "deadlineMisses": 25,
+      "fallbacks": 277,
+      "fullPath": 1723,
+      "p99Ms": 104,
+      "maxMs": 104
+    },
+    {
+      "fallbackReserveMs": 2,
+      "deadlineMisses": 30,
+      "fallbacks": 281,
+      "fullPath": 1719,
+      "p99Ms": 102,
+      "maxMs": 102
+    },
+    {
+      "fallbackReserveMs": 4,
+      "deadlineMisses": 0,
+      "fallbacks": 281,
+      "fullPath": 1719,
+      "p99Ms": 100,
+      "maxMs": 100
+    },
+    {
+      "fallbackReserveMs": 6,
+      "deadlineMisses": 0,
+      "fallbacks": 284,
+      "fullPath": 1716,
+      "p99Ms": 98,
+      "maxMs": 98
+    },
+    {
+      "fallbackReserveMs": 8,
+      "deadlineMisses": 0,
+      "fallbacks": 286,
+      "fullPath": 1714,
+      "p99Ms": 96,
+      "maxMs": 96
+    },
+    {
+      "fallbackReserveMs": 10,
+      "deadlineMisses": 0,
+      "fallbacks": 290,
+      "fullPath": 1710,
+      "p99Ms": 94,
+      "maxMs": 94
+    },
+    {
+      "fallbackReserveMs": 14,
+      "deadlineMisses": 0,
+      "fallbacks": 297,
+      "fullPath": 1703,
+      "p99Ms": 90,
+      "maxMs": 90
+    },
+    {
+      "fallbackReserveMs": 20,
+      "deadlineMisses": 0,
+      "fallbacks": 303,
+      "fullPath": 1697,
+      "p99Ms": 84,
+      "maxMs": 89
+    },
+    {
+      "fallbackReserveMs": 30,
+      "deadlineMisses": 0,
+      "fallbacks": 313,
+      "fullPath": 1687,
+      "p99Ms": 80,
+      "maxMs": 89
+    }
+  ],
+  "negativeControls": [
+    {
+      "removed": "no-fallback-reserve",
+      "casesTurnedRed": [
+        "C09",
+        "C10"
+      ],
+      "detected": true,
+      "blunt": false,
+      "workload": {
+        "deadlineMisses": 25,
+        "fallbacks": 277,
+        "byDecision": {
+          "APPROVE": 757,
+          "REVIEW": 808,
+          "DECLINE": 435
+        },
+        "drift": {
+          "changed": 112,
+          "towardApprove": 61,
+          "towardDecline": 51
+        }
+      }
+    },
+    {
+      "removed": "fixed-stage-timeouts",
+      "casesTurnedRed": [
+        "C09",
+        "C10"
+      ],
+      "detected": true,
+      "blunt": false,
+      "workload": {
+        "deadlineMisses": 26,
+        "fallbacks": 250,
+        "byDecision": {
+          "APPROVE": 767,
+          "REVIEW": 806,
+          "DECLINE": 427
+        },
+        "drift": {
+          "changed": 133,
+          "towardApprove": 80,
+          "towardDecline": 53
+        }
+      }
+    },
+    {
+      "removed": "no-staleness-check",
+      "casesTurnedRed": [
+        "C06"
+      ],
+      "detected": true,
+      "blunt": false,
+      "workload": {
+        "deadlineMisses": 0,
+        "fallbacks": 203,
+        "byDecision": {
+          "APPROVE": 763,
+          "REVIEW": 810,
+          "DECLINE": 427
+        },
+        "drift": {
+          "changed": 132,
+          "towardApprove": 77,
+          "towardDecline": 55
+        }
+      }
+    },
+    {
+      "removed": "global-fail-open",
+      "casesTurnedRed": [
+        "C05",
+        "C06",
+        "C07",
+        "C08",
+        "C09",
+        "C11",
+        "C12",
+        "C15"
+      ],
+      "detected": true,
+      "blunt": false,
+      "workload": {
+        "deadlineMisses": 0,
+        "fallbacks": 290,
+        "byDecision": {
+          "APPROVE": 965,
+          "REVIEW": 697,
+          "DECLINE": 338
+        },
+        "drift": {
+          "changed": 209,
+          "towardApprove": 209,
+          "towardDecline": 0
+        }
+      }
+    },
+    {
+      "removed": "impute-missing-features",
+      "casesTurnedRed": [
+        "C04",
+        "C05"
+      ],
+      "detected": true,
+      "blunt": false,
+      "workload": {
+        "deadlineMisses": 0,
+        "fallbacks": 239,
+        "byDecision": {
+          "APPROVE": 799,
+          "REVIEW": 788,
+          "DECLINE": 413
+        },
+        "drift": {
+          "changed": 160,
+          "towardApprove": 111,
+          "towardDecline": 49
+        }
+      }
+    }
+  ]
+}
