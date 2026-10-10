@@ -10,8 +10,9 @@ Part of **Production Systems on Google Cloud**.
 
 | Module | Article | Proves |
 |---|---|---|
-| [`authorization-aware-rag`](modules/authorization-aware-rag) | 10 | A post-retrieval filter withholds the document and still answers questions about it. Authorization before retrieval does not. |
-| [`pci-aware-token-boundary`](modules/pci-aware-token-boundary) | 20 — Shrink the Cardholder Data Environment | Where account data may appear is derived from the connection graph, and every log, trace, message, export and backup is scanned for it after each run |
+| [`deadline-aware-fraud-decision`](modules/deadline-aware-fraud-decision) | 8 — Fraud Decisions Under 100 ms | A deadline is a budget that is spent by every component, and the fallback is chosen before it expires rather than after |
+| [`authorization-aware-rag`](modules/authorization-aware-rag) | 10 — Production RAG That Does Not Leak Data | Authorization applied before retrieval rather than after, with an experiment measuring what a post-filter still leaks through ranking and counts |
+| [`pci-aware-token-boundary`](modules/pci-aware-token-boundary) | 20 — Shrink the Cardholder Data Environment | Sensitive values are confined to an explicitly authorized boundary and replaced by a scope-reducing reference, with synthetic account numbers only |
 
 Further modules are added as their articles are written. Each module is
 self-contained and exposes the same entry point:
