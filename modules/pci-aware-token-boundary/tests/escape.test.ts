@@ -82,7 +82,8 @@ test("X8 the narrow design emits the same artifacts and none of them carry the v
   const outcome = run("NARROW");
   assert.deepEqual(outcome.escape.findings, []);
   assert.equal(outcome.escape.clean, true);
-  // Same number of artifacts; the difference is what is in them.
+  // Nine, not the wide design's eight: the token service logs its own
+  // issuance. The difference that matters is what is inside them.
   assert.equal(outcome.sink.artifacts.length, 9);
   assert.deepEqual(outcome.componentsThatSawAccountData, ["token-service"]);
 });

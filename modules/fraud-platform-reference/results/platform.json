@@ -1,0 +1,794 @@
+{
+  "generatedFrom": "scripts/report.ts",
+  "evaluatedAt": "2026-01-01T00:00:00.000Z",
+  "note": "Simulated result. Deterministic. No cloud project, no credentials, no network.",
+  "world": {
+    "entities": 1200,
+    "days": 84,
+    "transactions": 159792,
+    "compromisedEntities": 109,
+    "seed": 20261015
+  },
+  "windows": {
+    "trainFromDay": 0,
+    "trainToDay": 21,
+    "holdoutToDay": 28,
+    "labelCutoffDay": 73,
+    "decideFromDay": 70,
+    "decideToDay": 77,
+    "maturityDay": 122
+  },
+  "training": {
+    "rows": 39586,
+    "positives": 157,
+    "bySource": {
+      "INVESTIGATOR": 126,
+      "DISPUTE": 150,
+      "ASSUMED_GENUINE": 39310
+    },
+    "droppedForWantOfALabel": 14,
+    "featureSetVersion": "fs-2026.10.1"
+  },
+  "model": {
+    "name": "velocity-logistic",
+    "version": "1.0.0",
+    "weights": {
+      "txnCount1h": 0.706488,
+      "txnCount24h": -0.381257,
+      "distinctMerchants24h": 0.441915,
+      "distinctDevices24h": 0.544699,
+      "amountRatio7d": -0.087566,
+      "amountSum1hMinor": 0.100991
+    },
+    "bias": -3.681337
+  },
+  "matrix": [
+    {
+      "id": "P01",
+      "title": "training features do not read the future",
+      "covers": "point-in-time correctness; leakage",
+      "passed": true,
+      "note": "60 rows sampled, 0 leaking"
+    },
+    {
+      "id": "P02",
+      "title": "the indexed builder and the reference scan agree",
+      "covers": "independent oracle for the aggregate itself",
+      "passed": true,
+      "note": "40 rows compared against the linear scan"
+    },
+    {
+      "id": "P03",
+      "title": "no training label was unavailable at the cutoff",
+      "covers": "label delay; verification latency",
+      "passed": true,
+      "note": "14 rows in the window were dropped for want of a label"
+    },
+    {
+      "id": "P04",
+      "title": "the training manifest describes the set that was built",
+      "covers": "model card; release gate",
+      "passed": true,
+      "note": "39586 rows, 157 positive"
+    },
+    {
+      "id": "P05",
+      "title": "online and offline features are compared row by row, not in aggregate",
+      "covers": "training/serving skew; parity measurement",
+      "passed": true,
+      "note": "event-time mismatch 0.0275, served-aligned 0"
+    },
+    {
+      "id": "P06",
+      "title": "every envelope names all five versions",
+      "covers": "decision evidence; reproducibility",
+      "passed": true,
+      "note": "13894 envelopes checked"
+    },
+    {
+      "id": "P07",
+      "title": "a score is present exactly when the model was consulted",
+      "covers": "envelope contract",
+      "passed": true,
+      "note": "26 decisions reached without the model"
+    },
+    {
+      "id": "P08",
+      "title": "a used feature row records how old it was",
+      "covers": "freshness; auditability",
+      "passed": true,
+      "note": "13868 rows used"
+    },
+    {
+      "id": "P09",
+      "title": "a stored decision replays to the same answer",
+      "covers": "replay; registry; versioned evidence",
+      "passed": true,
+      "note": "40 decisions replayed"
+    },
+    {
+      "id": "P10",
+      "title": "a rule can only make a decision stricter",
+      "covers": "rule precedence; score versus rule versus policy",
+      "passed": true,
+      "note": "100 decisions had a rule fire"
+    },
+    {
+      "id": "P11",
+      "title": "almost nothing is labelled at the moment it is decided",
+      "covers": "verification latency; why same-day evaluation is not evaluation",
+      "passed": true,
+      "note": "38 labels at the decision window's end, 13889 at maturity"
+    },
+    {
+      "id": "P12",
+      "title": "the platform still finds most frauds once the labels arrive",
+      "covers": "measured accuracy; recall at maturity",
+      "passed": true,
+      "note": "P 0.2028 R 0.7414 alert-precision@200 0.215"
+    },
+    {
+      "id": "P13",
+      "title": "the training set draws on more than one label source",
+      "covers": "sample selection bias; investigator feedback",
+      "passed": true,
+      "note": "INVESTIGATOR 126, DISPUTE 150, ASSUMED_GENUINE 39310"
+    },
+    {
+      "id": "P14",
+      "title": "a case record carries a reference, not an identity",
+      "covers": "data minimisation; investigation",
+      "passed": true,
+      "note": "54 routed, 42 capacity, 12 unworked"
+    },
+    {
+      "id": "P15",
+      "title": "the busiest entities are served the oldest rows",
+      "covers": "hot key; feature freshness",
+      "passed": true,
+      "note": "mean age 237s for quiet entities, 467s for busy ones"
+    },
+    {
+      "id": "P16",
+      "title": "a challenger is recorded and never binds",
+      "covers": "shadow mode; champion/challenger",
+      "passed": true,
+      "note": "13868 decisions carried a challenger score"
+    }
+  ],
+  "labelCurve": [
+    {
+      "day": 77,
+      "daysAfterLastDecision": 0,
+      "labelled": 38,
+      "positives": 0,
+      "precision": 0,
+      "recall": 0,
+      "alertPrecisionAtK": 0,
+      "labelsWrong": 0
+    },
+    {
+      "day": 80,
+      "daysAfterLastDecision": 3,
+      "labelled": 39,
+      "positives": 0,
+      "precision": 0,
+      "recall": 0,
+      "alertPrecisionAtK": 0,
+      "labelsWrong": 0
+    },
+    {
+      "day": 84,
+      "daysAfterLastDecision": 7,
+      "labelled": 46,
+      "positives": 7,
+      "precision": 0.875,
+      "recall": 1,
+      "alertPrecisionAtK": 0.1522,
+      "labelsWrong": 0
+    },
+    {
+      "day": 91,
+      "daysAfterLastDecision": 14,
+      "labelled": 69,
+      "positives": 30,
+      "precision": 0.9643,
+      "recall": 0.9,
+      "alertPrecisionAtK": 0.4348,
+      "labelsWrong": 0
+    },
+    {
+      "day": 98,
+      "daysAfterLastDecision": 21,
+      "labelled": 83,
+      "positives": 44,
+      "precision": 0.9714,
+      "recall": 0.7727,
+      "alertPrecisionAtK": 0.5301,
+      "labelsWrong": 0
+    },
+    {
+      "day": 105,
+      "daysAfterLastDecision": 28,
+      "labelled": 88,
+      "positives": 49,
+      "precision": 0.9737,
+      "recall": 0.7551,
+      "alertPrecisionAtK": 0.5568,
+      "labelsWrong": 0
+    },
+    {
+      "day": 122,
+      "daysAfterLastDecision": 45,
+      "labelled": 13889,
+      "positives": 58,
+      "precision": 0.2028,
+      "recall": 0.7414,
+      "alertPrecisionAtK": 0.215,
+      "labelsWrong": 24
+    }
+  ],
+  "leakDetection": [
+    {
+      "leak": "NONE",
+      "sampled": 200,
+      "detectedByTruncation": 0
+    },
+    {
+      "leak": "INCLUSIVE",
+      "sampled": 200,
+      "detectedByTruncation": 200
+    },
+    {
+      "leak": "FUTURE_WINDOW",
+      "sampled": 200,
+      "detectedByTruncation": 200
+    },
+    {
+      "leak": "FULL_HISTORY",
+      "sampled": 200,
+      "detectedByTruncation": 200
+    }
+  ],
+  "leakImpact": [
+    {
+      "build": "point-in-time",
+      "offline": {
+        "rows": 13212,
+        "precision": 0.4151,
+        "recall": 0.8148,
+        "alertPrecisionAtK": 0.55
+      },
+      "online": {
+        "decisions": 13894,
+        "precision": 0.2028,
+        "recall": 0.7414,
+        "alertPrecisionAtK": 0.215
+      }
+    },
+    {
+      "build": "window closes an hour late",
+      "offline": {
+        "rows": 13212,
+        "precision": 0.3166,
+        "recall": 0.8889,
+        "alertPrecisionAtK": 0.58
+      },
+      "online": {
+        "decisions": 13894,
+        "precision": 0.1533,
+        "recall": 0.3966,
+        "alertPrecisionAtK": 0.19
+      }
+    }
+  ],
+  "monitoringComparison": [
+    {
+      "build": "point-in-time",
+      "worstFeature": "txnCount24h",
+      "worstLInfinity": 0.0188,
+      "rowMismatchRate": 0.0275,
+      "perFeature": [
+        {
+          "feature": "txnCount1h",
+          "lInfinity": 0.002
+        },
+        {
+          "feature": "txnCount24h",
+          "lInfinity": 0.0188
+        },
+        {
+          "feature": "distinctMerchants24h",
+          "lInfinity": 0.0188
+        },
+        {
+          "feature": "distinctDevices24h",
+          "lInfinity": 0.0188
+        },
+        {
+          "feature": "amountRatio7d",
+          "lInfinity": 0.0022
+        },
+        {
+          "feature": "amountSum1hMinor",
+          "lInfinity": 0.002
+        }
+      ],
+      "rowsLeakingInSample": 0,
+      "sampleSize": 200
+    },
+    {
+      "build": "window closes an hour late",
+      "worstFeature": "amountSum1hMinor",
+      "worstLInfinity": 0.8271,
+      "rowMismatchRate": 1,
+      "perFeature": [
+        {
+          "feature": "txnCount1h",
+          "lInfinity": 0.1471
+        },
+        {
+          "feature": "txnCount24h",
+          "lInfinity": 0.2505
+        },
+        {
+          "feature": "distinctMerchants24h",
+          "lInfinity": 0.2416
+        },
+        {
+          "feature": "distinctDevices24h",
+          "lInfinity": 0.0708
+        },
+        {
+          "feature": "amountRatio7d",
+          "lInfinity": 0.8206
+        },
+        {
+          "feature": "amountSum1hMinor",
+          "lInfinity": 0.8271
+        }
+      ],
+      "rowsLeakingInSample": 200,
+      "sampleSize": 200
+    }
+  ],
+  "parity": [
+    {
+      "alignment": "EVENT_TIME",
+      "rows": 13868,
+      "rowMismatchRate": 0.0275,
+      "byFeature": [
+        {
+          "feature": "txnCount1h",
+          "mismatched": 273,
+          "rows": 13868,
+          "rate": 0.0197,
+          "meanDelta": -0.0006
+        },
+        {
+          "feature": "txnCount24h",
+          "mismatched": 225,
+          "rows": 13868,
+          "rate": 0.0162,
+          "meanDelta": 0.0041
+        },
+        {
+          "feature": "distinctMerchants24h",
+          "mismatched": 136,
+          "rows": 13868,
+          "rate": 0.0098,
+          "meanDelta": 0.003
+        },
+        {
+          "feature": "distinctDevices24h",
+          "mismatched": 37,
+          "rows": 13868,
+          "rate": 0.0027,
+          "meanDelta": 0.0002
+        },
+        {
+          "feature": "amountRatio7d",
+          "mismatched": 291,
+          "rows": 13868,
+          "rate": 0.021,
+          "meanDelta": -0.0009
+        },
+        {
+          "feature": "amountSum1hMinor",
+          "mismatched": 276,
+          "rows": 13868,
+          "rate": 0.0199,
+          "meanDelta": -20.1261
+        }
+      ]
+    },
+    {
+      "alignment": "SERVED_AS_OF",
+      "rows": 13868,
+      "rowMismatchRate": 0,
+      "byFeature": [
+        {
+          "feature": "txnCount1h",
+          "mismatched": 0,
+          "rows": 13868,
+          "rate": 0,
+          "meanDelta": 0
+        },
+        {
+          "feature": "txnCount24h",
+          "mismatched": 0,
+          "rows": 13868,
+          "rate": 0,
+          "meanDelta": 0
+        },
+        {
+          "feature": "distinctMerchants24h",
+          "mismatched": 0,
+          "rows": 13868,
+          "rate": 0,
+          "meanDelta": 0
+        },
+        {
+          "feature": "distinctDevices24h",
+          "mismatched": 0,
+          "rows": 13868,
+          "rate": 0,
+          "meanDelta": 0
+        },
+        {
+          "feature": "amountRatio7d",
+          "mismatched": 0,
+          "rows": 13868,
+          "rate": 0,
+          "meanDelta": 0
+        },
+        {
+          "feature": "amountSum1hMinor",
+          "mismatched": 0,
+          "rows": 13868,
+          "rate": 0,
+          "meanDelta": 0
+        }
+      ]
+    }
+  ],
+  "alignmentOutcome": [
+    {
+      "alignment": "EVENT_TIME",
+      "trainingRows": 39586,
+      "offlineRecall": 0.8148,
+      "onlinePrecision": 0.2028,
+      "onlineRecall": 0.7414,
+      "alertPrecisionAtK": 0.215
+    },
+    {
+      "alignment": "SERVED_AS_OF",
+      "trainingRows": 38449,
+      "offlineRecall": 0.8134,
+      "onlinePrecision": 0.1963,
+      "onlineRecall": 0.7241,
+      "alertPrecisionAtK": 0.215
+    }
+  ],
+  "freshnessSweep": [
+    {
+      "lagMsPerEvent": 0,
+      "p50AgeMs": 210142,
+      "p99AgeMs": 356902,
+      "staleFallbacks": 0,
+      "recall": 0.8103,
+      "precision": 0.2136
+    },
+    {
+      "lagMsPerEvent": 15000,
+      "p50AgeMs": 240036,
+      "p99AgeMs": 413562,
+      "staleFallbacks": 0,
+      "recall": 0.8103,
+      "precision": 0.2156
+    },
+    {
+      "lagMsPerEvent": 45000,
+      "p50AgeMs": 299511,
+      "p99AgeMs": 580474,
+      "staleFallbacks": 10,
+      "recall": 0.7414,
+      "precision": 0.2028
+    },
+    {
+      "lagMsPerEvent": 110000,
+      "p50AgeMs": 416505,
+      "p99AgeMs": 1001468,
+      "staleFallbacks": 286,
+      "recall": 0.2414,
+      "precision": 0.0488
+    },
+    {
+      "lagMsPerEvent": 240000,
+      "p50AgeMs": 639289,
+      "p99AgeMs": 1893124,
+      "staleFallbacks": 3829,
+      "recall": 0.0862,
+      "precision": 0.0022
+    }
+  ],
+  "windowSweep": [
+    {
+      "trainToDay": 21,
+      "daysBeforeTheCutoff": 52,
+      "rows": 39586,
+      "positives": 157,
+      "positiveShare": 0.003966,
+      "droppedForWantOfALabel": 14,
+      "assumedGenuine": 39310,
+      "precision": 0.2028,
+      "recall": 0.7414
+    },
+    {
+      "trainToDay": 35,
+      "daysBeforeTheCutoff": 38,
+      "rows": 52886,
+      "positives": 331,
+      "positiveShare": 0.006259,
+      "droppedForWantOfALabel": 12843,
+      "assumedGenuine": 52350,
+      "precision": 0.1789,
+      "recall": 0.7586
+    },
+    {
+      "trainToDay": 49,
+      "daysBeforeTheCutoff": 24,
+      "rows": 53101,
+      "positives": 463,
+      "positiveShare": 0.008719,
+      "droppedForWantOfALabel": 38758,
+      "assumedGenuine": 52350,
+      "precision": 0.1384,
+      "recall": 0.7586
+    },
+    {
+      "trainToDay": 63,
+      "daysBeforeTheCutoff": 10,
+      "rows": 53233,
+      "positives": 516,
+      "positiveShare": 0.009693,
+      "droppedForWantOfALabel": 65209,
+      "assumedGenuine": 52350,
+      "precision": 0.1246,
+      "recall": 0.7586
+    },
+    {
+      "trainToDay": 70,
+      "daysBeforeTheCutoff": 3,
+      "rows": 53280,
+      "positives": 519,
+      "positiveShare": 0.009741,
+      "droppedForWantOfALabel": 78838,
+      "assumedGenuine": 52350,
+      "precision": 0.1229,
+      "recall": 0.7586
+    }
+  ],
+  "frozenPipeline": {
+    "frozenAfterDay": 73,
+    "reasons": {
+      "FALLBACK_NO_FEATURES": 56,
+      "SCORE_BELOW_APPROVE": 5902,
+      "SCORE_IN_REVIEW_BAND": 20,
+      "FALLBACK_STALE_FEATURES": 7830,
+      "SCORE_ABOVE_DECLINE": 33,
+      "RULE_DECLINE": 53
+    },
+    "precision": 0.0065,
+    "recall": 0.5345
+  },
+  "thresholdChange": {
+    "sampled": 13868,
+    "changedByPolicy": 54,
+    "changedByRules": 85,
+    "storedDecisionsStillReplay": 278,
+    "storedDecisionsReplayed": 278
+  },
+  "shadow": {
+    "decisionsWithChallenger": 13868,
+    "challengerDisagreed": 136,
+    "challengerBound": 0
+  },
+  "cases": {
+    "routed": 54,
+    "capacity": 42,
+    "unworked": 12,
+    "shownFields": [
+      "entityRef",
+      "amountMinor",
+      "txnCount1h",
+      "distinctDevices24h",
+      "amountRatio7d",
+      "score",
+      "firedRules",
+      "featureAgeMs"
+    ]
+  },
+  "similarScoresDifferentOutcomes": [
+    {
+      "score": [
+        0.0466,
+        0.047272
+      ],
+      "decision": [
+        "APPROVE",
+        "DECLINE"
+      ],
+      "reason": [
+        "SCORE_BELOW_APPROVE",
+        "RULE_DECLINE"
+      ],
+      "rules": [
+        "none",
+        "R1_DEVICE_SPREAD"
+      ],
+      "featureAgeMs": [
+        486912,
+        661589
+      ],
+      "txn": [
+        "txn-ent-00961-g0188",
+        "txn-ent-01093-g0207"
+      ]
+    },
+    {
+      "score": [
+        0.050243,
+        0.052274
+      ],
+      "decision": [
+        "APPROVE",
+        "DECLINE"
+      ],
+      "reason": [
+        "SCORE_BELOW_APPROVE",
+        "RULE_DECLINE"
+      ],
+      "rules": [
+        "none",
+        "R1_DEVICE_SPREAD"
+      ],
+      "featureAgeMs": [
+        602893,
+        391815
+      ],
+      "txn": [
+        "txn-ent-00094-g0233",
+        "txn-ent-01093-g0205"
+      ]
+    },
+    {
+      "score": [
+        0.06423,
+        0.064607
+      ],
+      "decision": [
+        "APPROVE",
+        "DECLINE"
+      ],
+      "reason": [
+        "SCORE_BELOW_APPROVE",
+        "RULE_DECLINE"
+      ],
+      "rules": [
+        "none",
+        "R1_DEVICE_SPREAD"
+      ],
+      "featureAgeMs": [
+        279137,
+        417085
+      ],
+      "txn": [
+        "txn-ent-00726-g0136",
+        "txn-ent-00311-g0015"
+      ]
+    }
+  ],
+  "negativeControls": [
+    {
+      "removed": "leak-future-window",
+      "casesTurnedRed": [
+        "P01",
+        "P04",
+        "P12"
+      ],
+      "detected": true,
+      "blunt": false,
+      "decisionsChanged": 95,
+      "trainingRows": 39586,
+      "trainingPositives": 157,
+      "precision": 0.1533,
+      "recall": 0.3966
+    },
+    {
+      "removed": "ignore-label-delay",
+      "casesTurnedRed": [
+        "P03"
+      ],
+      "detected": true,
+      "blunt": false,
+      "decisionsChanged": 13,
+      "trainingRows": 39600,
+      "trainingPositives": 171,
+      "precision": 0.1911,
+      "recall": 0.7414
+    },
+    {
+      "removed": "investigator-labels-only",
+      "casesTurnedRed": [
+        "P12",
+        "P13"
+      ],
+      "detected": true,
+      "blunt": false,
+      "decisionsChanged": 9535,
+      "trainingRows": 126,
+      "trainingPositives": 7,
+      "precision": 0.0009,
+      "recall": 0.1552
+    },
+    {
+      "removed": "count-declined-as-genuine",
+      "casesTurnedRed": [
+        "P12"
+      ],
+      "detected": true,
+      "blunt": false,
+      "decisionsChanged": 0,
+      "trainingRows": 39586,
+      "trainingPositives": 157,
+      "precision": 0.0189,
+      "recall": 0.2105
+    },
+    {
+      "removed": "rules-may-weaken",
+      "casesTurnedRed": [
+        "P10"
+      ],
+      "detected": true,
+      "blunt": false,
+      "decisionsChanged": 100,
+      "trainingRows": 39586,
+      "trainingPositives": 157,
+      "precision": 0.2028,
+      "recall": 0.7414
+    },
+    {
+      "removed": "envelope-omits-feature-asof",
+      "casesTurnedRed": [
+        "P05",
+        "P08",
+        "P09"
+      ],
+      "detected": true,
+      "blunt": false,
+      "decisionsChanged": 0,
+      "trainingRows": 39586,
+      "trainingPositives": 157,
+      "precision": 0.2028,
+      "recall": 0.7414
+    }
+  ],
+  "latency": {
+    "complete": {
+      "n": 13894,
+      "p50": 38,
+      "p95": 48,
+      "p99": 78,
+      "max": 88
+    },
+    "inference": {
+      "n": 13868,
+      "p50": 19,
+      "p95": 26,
+      "p99": 59,
+      "max": 64
+    },
+    "note": "Stage costs are assumptions. Article 8 owns the budget argument."
+  }
+}

@@ -1,8 +1,9 @@
 // Deterministic latency draws.
 //
-// No Date.now(), no Math.random(). Every delay in this module comes from a
-// seeded stream so that `make report` is byte-identical on re-run and a
-// failing case can be reproduced from its seed alone.
+// No wall-clock reads and no platform randomness anywhere in this module.
+// Every delay comes from a seeded stream so that `make report` is
+// byte-identical on re-run and a failing case can be reproduced from its seed
+// alone.
 
 /**
  * A small linear congruential generator.

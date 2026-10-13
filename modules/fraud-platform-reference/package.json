@@ -1,0 +1,17 @@
+{
+  "name": "fraud-platform-reference",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A fraud platform end to end: point-in-time features, delayed labels, rules, policy, investigation, and a replayable decision envelope. Companion lab for Article 15.",
+  "license": "Apache-2.0",
+  "engines": { "node": ">=22.18.0" },
+  "scripts": {
+    "test": "node --test tests/features.test.ts tests/labels.test.ts tests/decision.test.ts tests/evaluation.test.ts tests/replay.test.ts tests/investigation.test.ts tests/scenarios.test.ts",
+    "report": "node scripts/report.ts",
+    "replay": "node scripts/replay-one.ts",
+    "verify": "make verify",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "devDependencies": { "@types/node": "^24.0.0", "typescript": "^5.9.0" }
+}
