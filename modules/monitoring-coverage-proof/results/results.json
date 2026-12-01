@@ -1,0 +1,835 @@
+{
+  "label": "Simulated result",
+  "generatedBy": "make report",
+  "world": {
+    "firstDay": "2027-03-01",
+    "lastDay": "2027-03-28",
+    "gapStartDay": "2027-03-15"
+  },
+  "scenarios": [
+    {
+      "id": "C0",
+      "title": "clean month",
+      "isGap": false,
+      "checkedAt": {
+        "day": "2027-03-31",
+        "hour": 0
+      },
+      "expected": [],
+      "found": [],
+      "pass": true,
+      "ledgerTransactions": 54166,
+      "alerts": 2213,
+      "coverage": {
+        "closedNonExemptTransactions": 52774,
+        "screened": 52774,
+        "countCoveragePct": 100,
+        "valueCoveragePct": 100,
+        "gapRows": 0,
+        "pendingRows": 0
+      }
+    },
+    {
+      "id": "G1",
+      "title": "new transaction code with no mapping",
+      "isGap": true,
+      "checkedAt": {
+        "day": "2027-03-31",
+        "hour": 0
+      },
+      "expected": [
+        "UNMAPPED_CODE:P2P_EXT"
+      ],
+      "found": [
+        "UNMAPPED_CODE:P2P_EXT"
+      ],
+      "pass": true,
+      "ledgerTransactions": 55148,
+      "alerts": 2213,
+      "coverage": {
+        "closedNonExemptTransactions": 53756,
+        "screened": 52774,
+        "countCoveragePct": 98.17,
+        "valueCoveragePct": 99.81,
+        "gapRows": 14,
+        "pendingRows": 0
+      }
+    },
+    {
+      "id": "G2",
+      "title": "check-deposit feed stops",
+      "isGap": true,
+      "checkedAt": {
+        "day": "2027-03-31",
+        "hour": 0
+      },
+      "expected": [
+        "INGEST_SHORTFALL:RDC_DEPOSIT"
+      ],
+      "found": [
+        "INGEST_SHORTFALL:RDC_DEPOSIT"
+      ],
+      "pass": true,
+      "ledgerTransactions": 54166,
+      "alerts": 2193,
+      "coverage": {
+        "closedNonExemptTransactions": 52774,
+        "screened": 51939,
+        "countCoveragePct": 98.42,
+        "valueCoveragePct": 96.69,
+        "gapRows": 14,
+        "pendingRows": 0
+      }
+    },
+    {
+      "id": "G3",
+      "title": "silent filter: P2P rule floor raised to 50,000.00",
+      "isGap": true,
+      "checkedAt": {
+        "day": "2027-03-31",
+        "hour": 0
+      },
+      "expected": [
+        "SCREEN_SHORTFALL:P2P_NETWORK"
+      ],
+      "found": [
+        "SCREEN_SHORTFALL:P2P_NETWORK"
+      ],
+      "pass": true,
+      "ledgerTransactions": 54166,
+      "alerts": 2190,
+      "coverage": {
+        "closedNonExemptTransactions": 52774,
+        "screened": 50275,
+        "countCoveragePct": 95.26,
+        "valueCoveragePct": 99.65,
+        "gapRows": 14,
+        "pendingRows": 0
+      }
+    },
+    {
+      "id": "G4",
+      "title": "offsetting loss and replay inside the ACH feed",
+      "isGap": true,
+      "checkedAt": {
+        "day": "2027-03-31",
+        "hour": 0
+      },
+      "expected": [
+        "DUPLICATE_INGEST:ACH_DOM_DR",
+        "INGEST_SHORTFALL:ACH_DOM_CR"
+      ],
+      "found": [
+        "DUPLICATE_INGEST:ACH_DOM_DR",
+        "INGEST_SHORTFALL:ACH_DOM_CR"
+      ],
+      "pass": true,
+      "ledgerTransactions": 54166,
+      "alerts": 2207,
+      "coverage": {
+        "closedNonExemptTransactions": 52774,
+        "screened": 51721,
+        "countCoveragePct": 98,
+        "valueCoveragePct": 97.34,
+        "gapRows": 28,
+        "pendingRows": 0
+      }
+    },
+    {
+      "id": "G5",
+      "title": "card feed stops (the loud one)",
+      "isGap": true,
+      "checkedAt": {
+        "day": "2027-03-31",
+        "hour": 0
+      },
+      "expected": [
+        "INGEST_SHORTFALL:CARD_ATM",
+        "INGEST_SHORTFALL:CARD_POS"
+      ],
+      "found": [
+        "INGEST_SHORTFALL:CARD_ATM",
+        "INGEST_SHORTFALL:CARD_POS"
+      ],
+      "pass": true,
+      "ledgerTransactions": 54166,
+      "alerts": 1542,
+      "coverage": {
+        "closedNonExemptTransactions": 52774,
+        "screened": 38666,
+        "countCoveragePct": 73.27,
+        "valueCoveragePct": 98.25,
+        "gapRows": 28,
+        "pendingRows": 0
+      }
+    },
+    {
+      "id": "G6",
+      "title": "wire rule paused",
+      "isGap": true,
+      "checkedAt": {
+        "day": "2027-03-31",
+        "hour": 0
+      },
+      "expected": [
+        "SCREEN_SHORTFALL:WIRE_DOM",
+        "SCREEN_SHORTFALL:WIRE_INTL"
+      ],
+      "found": [
+        "SCREEN_SHORTFALL:WIRE_DOM",
+        "SCREEN_SHORTFALL:WIRE_INTL"
+      ],
+      "pass": true,
+      "ledgerTransactions": 54166,
+      "alerts": 2148,
+      "coverage": {
+        "closedNonExemptTransactions": 52774,
+        "screened": 52030,
+        "countCoveragePct": 98.59,
+        "valueCoveragePct": 71.15,
+        "gapRows": 28,
+        "pendingRows": 0
+      }
+    },
+    {
+      "id": "G7",
+      "title": "ACH rule rescoped to international only; its name is unchanged",
+      "isGap": true,
+      "checkedAt": {
+        "day": "2027-03-31",
+        "hour": 0
+      },
+      "expected": [
+        "SCREEN_SHORTFALL:ACH_DOM_CR",
+        "SCREEN_SHORTFALL:ACH_DOM_DR"
+      ],
+      "found": [
+        "SCREEN_SHORTFALL:ACH_DOM_CR",
+        "SCREEN_SHORTFALL:ACH_DOM_DR"
+      ],
+      "pass": true,
+      "ledgerTransactions": 54166,
+      "alerts": 1886,
+      "coverage": {
+        "closedNonExemptTransactions": 52774,
+        "screened": 44930,
+        "countCoveragePct": 85.14,
+        "valueCoveragePct": 84.19,
+        "gapRows": 28,
+        "pendingRows": 0
+      }
+    },
+    {
+      "id": "GALL",
+      "title": "G1 + G2 + G3 at once",
+      "isGap": true,
+      "checkedAt": {
+        "day": "2027-03-31",
+        "hour": 0
+      },
+      "expected": [
+        "INGEST_SHORTFALL:RDC_DEPOSIT",
+        "SCREEN_SHORTFALL:P2P_NETWORK",
+        "UNMAPPED_CODE:P2P_EXT"
+      ],
+      "found": [
+        "INGEST_SHORTFALL:RDC_DEPOSIT",
+        "SCREEN_SHORTFALL:P2P_NETWORK",
+        "UNMAPPED_CODE:P2P_EXT"
+      ],
+      "pass": true,
+      "ledgerTransactions": 55148,
+      "alerts": 2170,
+      "coverage": {
+        "closedNonExemptTransactions": 53756,
+        "screened": 49440,
+        "countCoveragePct": 91.97,
+        "valueCoveragePct": 96.16,
+        "gapRows": 42,
+        "pendingRows": 0
+      }
+    },
+    {
+      "id": "L1",
+      "title": "wire feed 30 hours late on one day (not a gap)",
+      "isGap": false,
+      "checkedAt": {
+        "day": "2027-03-21",
+        "hour": 12
+      },
+      "expected": [],
+      "found": [],
+      "pass": true,
+      "ledgerTransactions": 54166,
+      "alerts": 2213,
+      "coverage": {
+        "closedNonExemptTransactions": 35907,
+        "screened": 35907,
+        "countCoveragePct": 100,
+        "valueCoveragePct": 100,
+        "gapRows": 0,
+        "pendingRows": 90
+      }
+    },
+    {
+      "id": "E1",
+      "title": "exemption expires mid-month",
+      "isGap": true,
+      "checkedAt": {
+        "day": "2027-03-31",
+        "hour": 0
+      },
+      "expected": [
+        "EXEMPTION_EXPIRED:INT_TRANSFER"
+      ],
+      "found": [
+        "EXEMPTION_EXPIRED:INT_TRANSFER"
+      ],
+      "pass": true,
+      "ledgerTransactions": 54166,
+      "alerts": 2213,
+      "coverage": {
+        "closedNonExemptTransactions": 53178,
+        "screened": 52774,
+        "countCoveragePct": 99.24,
+        "valueCoveragePct": 97.98,
+        "gapRows": 8,
+        "pendingRows": 0
+      }
+    }
+  ],
+  "detectionMatrix": [
+    {
+      "id": "C0",
+      "isGap": false,
+      "detectors": {
+        "alert-volume": 0,
+        "total-row-floor": 0,
+        "metric-absence": 0,
+        "per-source-rows": 0
+      },
+      "coverageCheck": 0
+    },
+    {
+      "id": "G1",
+      "isGap": true,
+      "detectors": {
+        "alert-volume": 0,
+        "total-row-floor": 0,
+        "metric-absence": 0,
+        "per-source-rows": 14
+      },
+      "coverageCheck": 14
+    },
+    {
+      "id": "G2",
+      "isGap": true,
+      "detectors": {
+        "alert-volume": 0,
+        "total-row-floor": 0,
+        "metric-absence": 14,
+        "per-source-rows": 14
+      },
+      "coverageCheck": 14
+    },
+    {
+      "id": "G3",
+      "isGap": true,
+      "detectors": {
+        "alert-volume": 0,
+        "total-row-floor": 0,
+        "metric-absence": 0,
+        "per-source-rows": 0
+      },
+      "coverageCheck": 14
+    },
+    {
+      "id": "G4",
+      "isGap": true,
+      "detectors": {
+        "alert-volume": 0,
+        "total-row-floor": 0,
+        "metric-absence": 0,
+        "per-source-rows": 0
+      },
+      "coverageCheck": 14
+    },
+    {
+      "id": "G5",
+      "isGap": true,
+      "detectors": {
+        "alert-volume": 14,
+        "total-row-floor": 14,
+        "metric-absence": 14,
+        "per-source-rows": 14
+      },
+      "coverageCheck": 14
+    },
+    {
+      "id": "G6",
+      "isGap": true,
+      "detectors": {
+        "alert-volume": 0,
+        "total-row-floor": 0,
+        "metric-absence": 0,
+        "per-source-rows": 0
+      },
+      "coverageCheck": 14
+    },
+    {
+      "id": "G7",
+      "isGap": true,
+      "detectors": {
+        "alert-volume": 6,
+        "total-row-floor": 0,
+        "metric-absence": 0,
+        "per-source-rows": 0
+      },
+      "coverageCheck": 14
+    },
+    {
+      "id": "GALL",
+      "isGap": true,
+      "detectors": {
+        "alert-volume": 0,
+        "total-row-floor": 0,
+        "metric-absence": 14,
+        "per-source-rows": 14
+      },
+      "coverageCheck": 14
+    },
+    {
+      "id": "L1",
+      "isGap": false,
+      "detectors": {
+        "alert-volume": 0,
+        "total-row-floor": 0,
+        "metric-absence": 1,
+        "per-source-rows": 0
+      },
+      "coverageCheck": 0
+    },
+    {
+      "id": "E1",
+      "isGap": true,
+      "detectors": {
+        "alert-volume": 0,
+        "total-row-floor": 0,
+        "metric-absence": 0,
+        "per-source-rows": 0
+      },
+      "coverageCheck": 8
+    }
+  ],
+  "plantedGaps": [
+    "G1",
+    "G2",
+    "G3",
+    "G4",
+    "G5",
+    "G6",
+    "G7",
+    "E1"
+  ],
+  "caughtCount": {
+    "alert-volume": 2,
+    "total-row-floor": 1,
+    "metric-absence": 2,
+    "per-source-rows": 3,
+    "coverage-check": 8
+  },
+  "alertSeries": {
+    "days": [
+      "2027-03-01",
+      "2027-03-02",
+      "2027-03-03",
+      "2027-03-04",
+      "2027-03-05",
+      "2027-03-06",
+      "2027-03-07",
+      "2027-03-08",
+      "2027-03-09",
+      "2027-03-10",
+      "2027-03-11",
+      "2027-03-12",
+      "2027-03-13",
+      "2027-03-14",
+      "2027-03-15",
+      "2027-03-16",
+      "2027-03-17",
+      "2027-03-18",
+      "2027-03-19",
+      "2027-03-20",
+      "2027-03-21",
+      "2027-03-22",
+      "2027-03-23",
+      "2027-03-24",
+      "2027-03-25",
+      "2027-03-26",
+      "2027-03-27",
+      "2027-03-28"
+    ],
+    "C0": {
+      "counts": [
+        68,
+        83,
+        76,
+        82,
+        79,
+        92,
+        72,
+        88,
+        78,
+        72,
+        76,
+        68,
+        89,
+        84,
+        78,
+        89,
+        72,
+        87,
+        77,
+        82,
+        81,
+        69,
+        70,
+        71,
+        66,
+        92,
+        84,
+        88
+      ],
+      "baselineMean": 79.1,
+      "low": 56.1,
+      "high": 102
+    },
+    "GALL": {
+      "counts": [
+        68,
+        83,
+        76,
+        82,
+        79,
+        92,
+        72,
+        88,
+        78,
+        72,
+        76,
+        68,
+        89,
+        84,
+        75,
+        88,
+        71,
+        85,
+        75,
+        78,
+        77,
+        65,
+        68,
+        67,
+        60,
+        87,
+        81,
+        86
+      ],
+      "baselineMean": 79.1,
+      "low": 56.1,
+      "high": 102
+    },
+    "G5": {
+      "counts": [
+        68,
+        83,
+        76,
+        82,
+        79,
+        92,
+        72,
+        88,
+        78,
+        72,
+        76,
+        68,
+        89,
+        84,
+        33,
+        31,
+        25,
+        34,
+        28,
+        34,
+        31,
+        30,
+        32,
+        37,
+        30,
+        32,
+        29,
+        29
+      ],
+      "baselineMean": 79.1,
+      "low": 56.1,
+      "high": 102
+    }
+  },
+  "workedExample": {
+    "scenario": "GALL",
+    "day": "2027-03-15",
+    "rows": [
+      {
+        "source": "ach",
+        "code": "ACH_DOM_CR",
+        "ledger": 317,
+        "ingested": 317,
+        "screened": 317,
+        "status": "covered",
+        "findings": []
+      },
+      {
+        "source": "ach",
+        "code": "ACH_DOM_DR",
+        "ledger": 263,
+        "ingested": 263,
+        "screened": 263,
+        "status": "covered",
+        "findings": []
+      },
+      {
+        "source": "ach",
+        "code": "ACH_INTL",
+        "ledger": 15,
+        "ingested": 15,
+        "screened": 15,
+        "status": "covered",
+        "findings": []
+      },
+      {
+        "source": "card",
+        "code": "CARD_ATM",
+        "ledger": 121,
+        "ingested": 121,
+        "screened": 121,
+        "status": "covered",
+        "findings": []
+      },
+      {
+        "source": "card",
+        "code": "CARD_POS",
+        "ledger": 830,
+        "ingested": 830,
+        "screened": 830,
+        "status": "covered",
+        "findings": []
+      },
+      {
+        "source": "core",
+        "code": "INT_TRANSFER",
+        "ledger": 53,
+        "ingested": 0,
+        "screened": 0,
+        "status": "exempt",
+        "findings": []
+      },
+      {
+        "source": "p2p",
+        "code": "P2P_EXT",
+        "ledger": 66,
+        "ingested": 0,
+        "screened": 0,
+        "status": "gap",
+        "findings": [
+          "UNMAPPED_CODE"
+        ]
+      },
+      {
+        "source": "p2p",
+        "code": "P2P_NETWORK",
+        "ledger": 186,
+        "ingested": 186,
+        "screened": 0,
+        "status": "gap",
+        "findings": [
+          "SCREEN_SHORTFALL"
+        ]
+      },
+      {
+        "source": "rdc",
+        "code": "RDC_DEPOSIT",
+        "ledger": 61,
+        "ingested": 0,
+        "screened": 0,
+        "status": "gap",
+        "findings": [
+          "INGEST_SHORTFALL"
+        ]
+      },
+      {
+        "source": "wire",
+        "code": "WIRE_DOM",
+        "ledger": 43,
+        "ingested": 43,
+        "screened": 43,
+        "status": "covered",
+        "findings": []
+      },
+      {
+        "source": "wire",
+        "code": "WIRE_INTL",
+        "ledger": 12,
+        "ingested": 12,
+        "screened": 12,
+        "status": "covered",
+        "findings": []
+      }
+    ]
+  },
+  "mutations": [
+    {
+      "mutation": "no-unknown-code",
+      "reddened": [
+        "G1",
+        "GALL"
+      ]
+    },
+    {
+      "mutation": "no-expiry",
+      "reddened": [
+        "E1"
+      ]
+    },
+    {
+      "mutation": "no-ingest-compare",
+      "reddened": [
+        "G2",
+        "G4",
+        "G5",
+        "GALL"
+      ]
+    },
+    {
+      "mutation": "no-screen-compare",
+      "reddened": [
+        "G3",
+        "G6",
+        "G7",
+        "GALL"
+      ]
+    },
+    {
+      "mutation": "no-distinct",
+      "reddened": [
+        "G4"
+      ]
+    },
+    {
+      "mutation": "no-grace",
+      "reddened": [
+        "L1"
+      ]
+    },
+    {
+      "mutation": "any-rule-counts",
+      "reddened": [
+        "G3",
+        "G6",
+        "G7",
+        "GALL"
+      ]
+    }
+  ],
+  "oracle": [
+    {
+      "id": "C0",
+      "agree": true,
+      "gapKeys": 0
+    },
+    {
+      "id": "G1",
+      "agree": true,
+      "gapKeys": 14
+    },
+    {
+      "id": "G2",
+      "agree": true,
+      "gapKeys": 14
+    },
+    {
+      "id": "G3",
+      "agree": true,
+      "gapKeys": 14
+    },
+    {
+      "id": "G4",
+      "agree": true,
+      "gapKeys": 28
+    },
+    {
+      "id": "G5",
+      "agree": true,
+      "gapKeys": 28
+    },
+    {
+      "id": "G6",
+      "agree": true,
+      "gapKeys": 28
+    },
+    {
+      "id": "G7",
+      "agree": true,
+      "gapKeys": 28
+    },
+    {
+      "id": "GALL",
+      "agree": true,
+      "gapKeys": 42
+    },
+    {
+      "id": "E1",
+      "agree": true,
+      "gapKeys": 8
+    }
+  ],
+  "amlInput": [
+    {
+      "scenario": "C0",
+      "builtFrom": "ledger",
+      "ledgerRows": 54166,
+      "exportRows": 54166,
+      "missingTotal": 0,
+      "missingByCode": {}
+    },
+    {
+      "scenario": "C0",
+      "builtFrom": "monitoring-store",
+      "ledgerRows": 54166,
+      "exportRows": 52774,
+      "missingTotal": 1392,
+      "missingByCode": {
+        "INT_TRANSFER": 1392
+      }
+    },
+    {
+      "scenario": "GALL",
+      "builtFrom": "ledger",
+      "ledgerRows": 55148,
+      "exportRows": 55148,
+      "missingTotal": 0,
+      "missingByCode": {}
+    },
+    {
+      "scenario": "GALL",
+      "builtFrom": "monitoring-store",
+      "ledgerRows": 55148,
+      "exportRows": 51939,
+      "missingTotal": 3209,
+      "missingByCode": {
+        "INT_TRANSFER": 1392,
+        "RDC_DEPOSIT": 835,
+        "P2P_EXT": 982
+      }
+    }
+  ]
+}

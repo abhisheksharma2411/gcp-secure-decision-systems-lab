@@ -1,0 +1,16 @@
+{
+  "name": "monitoring-coverage-proof",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Prove every booked transaction reached transaction monitoring and was evaluated by the rule that claims it. Planted coverage gaps, negative controls, and an independent oracle. Companion lab for Article 26. Synthetic data only.",
+  "license": "Apache-2.0",
+  "engines": { "node": ">=22.18.0" },
+  "scripts": {
+    "test": "node --test tests/world.test.ts tests/harness.test.ts tests/coverage.test.ts tests/controls.test.ts tests/mutation.test.ts tests/oracle.test.ts tests/amlinput.test.ts",
+    "report": "node scripts/report.ts",
+    "verify": "make verify",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "devDependencies": { "@types/node": "^24.0.0", "typescript": "^5.9.0" }
+}
