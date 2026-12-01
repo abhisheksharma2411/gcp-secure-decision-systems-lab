@@ -1,0 +1,14 @@
+-- NOT EXECUTED. Spanner Graph algorithms are in Preview (checked 2026-11-30).
+-- Groups accounts into connected components over Transfers, writing the
+-- result to Cloud Storage, in the shape of Google's documented example. The
+-- module's equivalent is clusters() in src/cluster.ts, which runs over FLAGGED
+-- accounts only; restricting the algorithm's input to flagged accounts (for
+-- example through a graph defined over a SQL view) is not modelled or checked.
+EXPORT DATA OPTIONS (
+  uri = "gs://example-bucket/mule-components-*.csv",
+  format = "csv"
+) AS
+GRAPH MuleGraph
+CALL WeaklyConnectedComponents(node_labels => ['Account'], edge_labels => ['Transfers'])
+YIELD node, cluster
+RETURN node.id, cluster;

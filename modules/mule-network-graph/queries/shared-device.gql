@@ -1,0 +1,10 @@
+-- NOT EXECUTED. TypeScript equivalent: sharedDevice() in src/signals.ts.
+-- Devices this account uses, with the number of accounts on each and how many
+-- of those were opened in the last 180 days. The threshold (3 accounts, 2 new)
+-- is applied by the caller.
+GRAPH MuleGraph
+MATCH (a:Account {id: @account})-[:UsesDevice]->(d:Device)<-[:UsesDevice]-(o:Account)
+RETURN d.id AS device_id,
+       COUNT(DISTINCT o.id) AS accounts,
+       COUNT(DISTINCT IF(o.opened_date >= DATE_SUB(CURRENT_DATE(), INTERVAL 180 DAY), o.id, NULL)) AS new_accounts
+GROUP BY device_id;

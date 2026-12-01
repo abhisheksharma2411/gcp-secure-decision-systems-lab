@@ -1,0 +1,11 @@
+-- NOT EXECUTED. Pass-through is a first-in, first-out attribution of money out
+-- to money in, which is ordinary application code (passThrough() in
+-- src/signals.ts). This query only fetches its input: the account's transfers
+-- in and out over the lookback, plus the hop window. The opening balance comes
+-- from Account.balance_minor at the start of the period.
+GRAPH MuleGraph
+MATCH (a:Account {id: @account})-[t:Transfers]-(other:Account)
+WHERE t.create_time >= TIMESTAMP_SUB(@now, INTERVAL 78 HOUR)
+RETURN t.create_time AS at, t.amount_minor AS amount,
+       SOURCE_NODE_ID(t) = ELEMENT_ID(a) AS is_out
+ORDER BY at;

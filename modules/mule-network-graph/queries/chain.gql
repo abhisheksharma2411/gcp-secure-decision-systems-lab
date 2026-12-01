@@ -1,0 +1,23 @@
+-- NOT EXECUTED (no Spanner instance in this lab). TypeScript equivalent:
+-- chainThrough() in src/signals.ts, which the tests run and an independent
+-- oracle checks.
+--
+-- A time-ordered path of three transfers with @account as the first
+-- intermediate: each hop leaves after the previous one arrived, within six
+-- hours, and carries between 10% and 100% of it. The hops are written out
+-- one by one so each can be compared with the one before it. The second-
+-- intermediate case is the same pattern with @account bound to `b`.
+GRAPH MuleGraph
+MATCH p = (src:Account)-[e1:Transfers]->(a:Account {id: @account})
+          -[e2:Transfers]->(b:Account)-[e3:Transfers]->(c:Account)
+WHERE e1.create_time >= TIMESTAMP_SUB(@now, INTERVAL 72 HOUR)
+  AND e2.create_time > e1.create_time
+  AND e2.create_time <= TIMESTAMP_ADD(e1.create_time, INTERVAL 6 HOUR)
+  AND e3.create_time > e2.create_time
+  AND e3.create_time <= TIMESTAMP_ADD(e2.create_time, INTERVAL 6 HOUR)
+  AND e2.amount_minor <= e1.amount_minor
+  AND e2.amount_minor * 10 >= e1.amount_minor
+  AND e3.amount_minor <= e2.amount_minor
+  AND e3.amount_minor * 10 >= e2.amount_minor
+RETURN TO_JSON(p) AS path
+LIMIT 1;

@@ -1,0 +1,1737 @@
+{
+  "label": "Simulated result. Synthetic data only; no real account, bank or payment.",
+  "params": {
+    "lookback": 4320,
+    "hopWindow": 360,
+    "passThroughShare": 0.7,
+    "passThroughMinValue": 30000,
+    "fanInWindow": 2880,
+    "fanInSenders": 3,
+    "retention": 0.1,
+    "fanOutWindow": 120,
+    "fanOutMinInbound": 100000,
+    "fanOutRecipients": 4,
+    "fanOutShare": 0.7,
+    "deviceAccounts": 3,
+    "deviceYoung": 2,
+    "youngDays": 180,
+    "weights": {
+      "pass-through": 2,
+      "fan-in": 1,
+      "chain": 2,
+      "fan-out": 2,
+      "shared-device": 2
+    },
+    "threshold": 3,
+    "lookbackHours": 72,
+    "hopWindowHours": 6
+  },
+  "signals": [
+    "pass-through",
+    "fan-in",
+    "chain",
+    "fan-out",
+    "shared-device"
+  ],
+  "world": {
+    "accounts": 5221,
+    "firmAccounts": 2458,
+    "payments": 37411,
+    "firmVisiblePayments": 36348,
+    "deviceLinks": 3046,
+    "rings": 16,
+    "ringsByPattern": {
+      "collector": 5,
+      "chain": 4,
+      "shared-device": 3,
+      "distributor": 2,
+      "slow": 2
+    },
+    "muleAccounts": 66,
+    "muleAccountsAtFirm": 43,
+    "legitimateRoles": {
+      "ordinary": 2000,
+      "family": 120,
+      "landlord": 40,
+      "letting-agent": 20,
+      "merchant": 60,
+      "shuffler": 120,
+      "organiser": 30,
+      "payroll": 25
+    },
+    "victimPayments": 82,
+    "victimValuePounds": 232561.11
+  },
+  "detection": [
+    {
+      "view": "firm",
+      "confusion": {
+        "tp": 32,
+        "fp": 5,
+        "fn": 11,
+        "tn": 2410,
+        "precision": 0.8649,
+        "recall": 0.7442
+      },
+      "ringsFound": 12,
+      "ringsByPattern": {
+        "collector": {
+          "rings": 5,
+          "found": 5,
+          "accountsAtFirm": 9,
+          "flagged": 9
+        },
+        "chain": {
+          "rings": 4,
+          "found": 3,
+          "accountsAtFirm": 8,
+          "flagged": 7
+        },
+        "shared-device": {
+          "rings": 3,
+          "found": 2,
+          "accountsAtFirm": 14,
+          "flagged": 10
+        },
+        "distributor": {
+          "rings": 2,
+          "found": 2,
+          "accountsAtFirm": 7,
+          "flagged": 6
+        },
+        "slow": {
+          "rings": 2,
+          "found": 0,
+          "accountsAtFirm": 5,
+          "flagged": 0
+        }
+      },
+      "falsePositivesByRole": {
+        "ordinary": 0,
+        "family": 0,
+        "landlord": 0,
+        "letting-agent": 0,
+        "merchant": 0,
+        "shuffler": 0,
+        "organiser": 4,
+        "payroll": 1
+      },
+      "fastOrganisersFlagged": 4,
+      "fastOrganisers": 15,
+      "signalsAtFlag": {
+        "legitimate: pass-through + chain": 1,
+        "legitimate: pass-through + fan-in": 4,
+        "mule: pass-through + chain + fan-out": 1,
+        "mule: pass-through + chain": 18,
+        "mule: pass-through + fan-in": 2,
+        "mule: pass-through + fan-out": 1,
+        "mule: pass-through + shared-device": 10
+      }
+    },
+    {
+      "view": "consortium",
+      "confusion": {
+        "tp": 37,
+        "fp": 5,
+        "fn": 6,
+        "tn": 2410,
+        "precision": 0.881,
+        "recall": 0.8605
+      },
+      "ringsFound": 14,
+      "ringsByPattern": {
+        "collector": {
+          "rings": 5,
+          "found": 5,
+          "accountsAtFirm": 9,
+          "flagged": 9
+        },
+        "chain": {
+          "rings": 4,
+          "found": 4,
+          "accountsAtFirm": 8,
+          "flagged": 8
+        },
+        "shared-device": {
+          "rings": 3,
+          "found": 3,
+          "accountsAtFirm": 14,
+          "flagged": 14
+        },
+        "distributor": {
+          "rings": 2,
+          "found": 2,
+          "accountsAtFirm": 7,
+          "flagged": 6
+        },
+        "slow": {
+          "rings": 2,
+          "found": 0,
+          "accountsAtFirm": 5,
+          "flagged": 0
+        }
+      },
+      "falsePositivesByRole": {
+        "ordinary": 0,
+        "family": 0,
+        "landlord": 0,
+        "letting-agent": 0,
+        "merchant": 0,
+        "shuffler": 0,
+        "organiser": 4,
+        "payroll": 1
+      },
+      "fastOrganisersFlagged": 4,
+      "fastOrganisers": 15,
+      "signalsAtFlag": {
+        "legitimate: pass-through + chain": 1,
+        "legitimate: pass-through + fan-in": 4,
+        "mule: pass-through + chain + fan-out": 1,
+        "mule: pass-through + chain": 25,
+        "mule: pass-through + fan-out": 1,
+        "mule: pass-through + shared-device": 10
+      }
+    }
+  ],
+  "freshness": [
+    {
+      "view": "firm",
+      "mode": "online",
+      "ringsFlagged": 12,
+      "victimIntoFirmPounds": 232561.11,
+      "actionablePounds": 156870.44,
+      "actionablePct": 67.45,
+      "medianDelayHours": 2.4,
+      "perRing": [
+        {
+          "ring": "ring-collector-1",
+          "pattern": "collector",
+          "delayHours": 1.6,
+          "victimIntoFirmPounds": 27309.23,
+          "actionablePounds": 26852.24
+        },
+        {
+          "ring": "ring-collector-2",
+          "pattern": "collector",
+          "delayHours": 15.1,
+          "victimIntoFirmPounds": 11497.29,
+          "actionablePounds": 6043.91
+        },
+        {
+          "ring": "ring-collector-3",
+          "pattern": "collector",
+          "delayHours": 1.6,
+          "victimIntoFirmPounds": 36567.87,
+          "actionablePounds": 35986.22
+        },
+        {
+          "ring": "ring-collector-4",
+          "pattern": "collector",
+          "delayHours": 5.5,
+          "victimIntoFirmPounds": 11377.08,
+          "actionablePounds": 11077.09
+        },
+        {
+          "ring": "ring-collector-5",
+          "pattern": "collector",
+          "delayHours": 9.1,
+          "victimIntoFirmPounds": 16524.74,
+          "actionablePounds": 11271.56
+        },
+        {
+          "ring": "ring-chain-1",
+          "pattern": "chain",
+          "delayHours": 3.3,
+          "victimIntoFirmPounds": 9967.06,
+          "actionablePounds": 5252.97
+        },
+        {
+          "ring": "ring-chain-2",
+          "pattern": "chain",
+          "delayHours": 1.9,
+          "victimIntoFirmPounds": 23935.95,
+          "actionablePounds": 23935.95
+        },
+        {
+          "ring": "ring-chain-3",
+          "pattern": "chain",
+          "delayHours": 4.6,
+          "victimIntoFirmPounds": 6747.73,
+          "actionablePounds": 3758.43
+        },
+        {
+          "ring": "ring-chain-4",
+          "pattern": "chain",
+          "delayHours": null,
+          "victimIntoFirmPounds": 12231.61,
+          "actionablePounds": 0
+        },
+        {
+          "ring": "ring-shared-device-1",
+          "pattern": "shared-device",
+          "delayHours": 0.5,
+          "victimIntoFirmPounds": 9499.97,
+          "actionablePounds": 7234.79
+        },
+        {
+          "ring": "ring-shared-device-2",
+          "pattern": "shared-device",
+          "delayHours": 3,
+          "victimIntoFirmPounds": 8178.78,
+          "actionablePounds": 7323.18
+        },
+        {
+          "ring": "ring-shared-device-3",
+          "pattern": "shared-device",
+          "delayHours": null,
+          "victimIntoFirmPounds": 5103.87,
+          "actionablePounds": 0
+        },
+        {
+          "ring": "ring-distributor-1",
+          "pattern": "distributor",
+          "delayHours": 1,
+          "victimIntoFirmPounds": 12921.06,
+          "actionablePounds": 5817.96
+        },
+        {
+          "ring": "ring-distributor-2",
+          "pattern": "distributor",
+          "delayHours": 0.9,
+          "victimIntoFirmPounds": 14624.31,
+          "actionablePounds": 12316.14
+        },
+        {
+          "ring": "ring-slow-1",
+          "pattern": "slow",
+          "delayHours": null,
+          "victimIntoFirmPounds": 17268.26,
+          "actionablePounds": 0
+        },
+        {
+          "ring": "ring-slow-2",
+          "pattern": "slow",
+          "delayHours": null,
+          "victimIntoFirmPounds": 8806.3,
+          "actionablePounds": 0
+        }
+      ]
+    },
+    {
+      "view": "firm",
+      "mode": "hourly",
+      "ringsFlagged": 12,
+      "victimIntoFirmPounds": 232561.11,
+      "actionablePounds": 156441.83,
+      "actionablePct": 67.27,
+      "medianDelayHours": 2.8,
+      "perRing": [
+        {
+          "ring": "ring-collector-1",
+          "pattern": "collector",
+          "delayHours": 2.3,
+          "victimIntoFirmPounds": 27309.23,
+          "actionablePounds": 26852.24
+        },
+        {
+          "ring": "ring-collector-2",
+          "pattern": "collector",
+          "delayHours": 15.9,
+          "victimIntoFirmPounds": 11497.29,
+          "actionablePounds": 6043.91
+        },
+        {
+          "ring": "ring-collector-3",
+          "pattern": "collector",
+          "delayHours": 2.2,
+          "victimIntoFirmPounds": 36567.87,
+          "actionablePounds": 36109.45
+        },
+        {
+          "ring": "ring-collector-4",
+          "pattern": "collector",
+          "delayHours": 5.5,
+          "victimIntoFirmPounds": 11377.08,
+          "actionablePounds": 11077.09
+        },
+        {
+          "ring": "ring-collector-5",
+          "pattern": "collector",
+          "delayHours": 9.7,
+          "victimIntoFirmPounds": 16524.74,
+          "actionablePounds": 11271.56
+        },
+        {
+          "ring": "ring-chain-1",
+          "pattern": "chain",
+          "delayHours": 3.4,
+          "victimIntoFirmPounds": 9967.06,
+          "actionablePounds": 5252.97
+        },
+        {
+          "ring": "ring-chain-2",
+          "pattern": "chain",
+          "delayHours": 2.1,
+          "victimIntoFirmPounds": 23935.95,
+          "actionablePounds": 23935.95
+        },
+        {
+          "ring": "ring-chain-3",
+          "pattern": "chain",
+          "delayHours": 4.7,
+          "victimIntoFirmPounds": 6747.73,
+          "actionablePounds": 3758.43
+        },
+        {
+          "ring": "ring-chain-4",
+          "pattern": "chain",
+          "delayHours": null,
+          "victimIntoFirmPounds": 12231.61,
+          "actionablePounds": 0
+        },
+        {
+          "ring": "ring-shared-device-1",
+          "pattern": "shared-device",
+          "delayHours": 1.4,
+          "victimIntoFirmPounds": 9499.97,
+          "actionablePounds": 7234.79
+        },
+        {
+          "ring": "ring-shared-device-2",
+          "pattern": "shared-device",
+          "delayHours": 3.9,
+          "victimIntoFirmPounds": 8178.78,
+          "actionablePounds": 7323.18
+        },
+        {
+          "ring": "ring-shared-device-3",
+          "pattern": "shared-device",
+          "delayHours": null,
+          "victimIntoFirmPounds": 5103.87,
+          "actionablePounds": 0
+        },
+        {
+          "ring": "ring-distributor-1",
+          "pattern": "distributor",
+          "delayHours": 2,
+          "victimIntoFirmPounds": 12921.06,
+          "actionablePounds": 5266.12
+        },
+        {
+          "ring": "ring-distributor-2",
+          "pattern": "distributor",
+          "delayHours": 1.9,
+          "victimIntoFirmPounds": 14624.31,
+          "actionablePounds": 12316.14
+        },
+        {
+          "ring": "ring-slow-1",
+          "pattern": "slow",
+          "delayHours": null,
+          "victimIntoFirmPounds": 17268.26,
+          "actionablePounds": 0
+        },
+        {
+          "ring": "ring-slow-2",
+          "pattern": "slow",
+          "delayHours": null,
+          "victimIntoFirmPounds": 8806.3,
+          "actionablePounds": 0
+        }
+      ]
+    },
+    {
+      "view": "firm",
+      "mode": "nightly",
+      "ringsFlagged": 12,
+      "victimIntoFirmPounds": 232561.11,
+      "actionablePounds": 105997.8,
+      "actionablePct": 45.58,
+      "medianDelayHours": 18.1,
+      "perRing": [
+        {
+          "ring": "ring-collector-1",
+          "pattern": "collector",
+          "delayHours": 15.3,
+          "victimIntoFirmPounds": 27309.23,
+          "actionablePounds": 16728.22
+        },
+        {
+          "ring": "ring-collector-2",
+          "pattern": "collector",
+          "delayHours": 20.9,
+          "victimIntoFirmPounds": 11497.29,
+          "actionablePounds": 6043.91
+        },
+        {
+          "ring": "ring-collector-3",
+          "pattern": "collector",
+          "delayHours": 21.2,
+          "victimIntoFirmPounds": 36567.87,
+          "actionablePounds": 27927.5
+        },
+        {
+          "ring": "ring-collector-4",
+          "pattern": "collector",
+          "delayHours": 7.5,
+          "victimIntoFirmPounds": 11377.08,
+          "actionablePounds": 11183.59
+        },
+        {
+          "ring": "ring-collector-5",
+          "pattern": "collector",
+          "delayHours": 27.7,
+          "victimIntoFirmPounds": 16524.74,
+          "actionablePounds": 11271.56
+        },
+        {
+          "ring": "ring-chain-1",
+          "pattern": "chain",
+          "delayHours": 8.4,
+          "victimIntoFirmPounds": 9967.06,
+          "actionablePounds": 509.12
+        },
+        {
+          "ring": "ring-chain-2",
+          "pattern": "chain",
+          "delayHours": 21.1,
+          "victimIntoFirmPounds": 23935.95,
+          "actionablePounds": 11714.46
+        },
+        {
+          "ring": "ring-chain-3",
+          "pattern": "chain",
+          "delayHours": 12.7,
+          "victimIntoFirmPounds": 6747.73,
+          "actionablePounds": 674.76
+        },
+        {
+          "ring": "ring-chain-4",
+          "pattern": "chain",
+          "delayHours": null,
+          "victimIntoFirmPounds": 12231.61,
+          "actionablePounds": 0
+        },
+        {
+          "ring": "ring-shared-device-1",
+          "pattern": "shared-device",
+          "delayHours": 22.4,
+          "victimIntoFirmPounds": 9499.97,
+          "actionablePounds": 7234.79
+        },
+        {
+          "ring": "ring-shared-device-2",
+          "pattern": "shared-device",
+          "delayHours": 13.9,
+          "victimIntoFirmPounds": 8178.78,
+          "actionablePounds": 7323.18
+        },
+        {
+          "ring": "ring-shared-device-3",
+          "pattern": "shared-device",
+          "delayHours": null,
+          "victimIntoFirmPounds": 5103.87,
+          "actionablePounds": 0
+        },
+        {
+          "ring": "ring-distributor-1",
+          "pattern": "distributor",
+          "delayHours": 22,
+          "victimIntoFirmPounds": 12921.06,
+          "actionablePounds": 1896.51
+        },
+        {
+          "ring": "ring-distributor-2",
+          "pattern": "distributor",
+          "delayHours": 8.9,
+          "victimIntoFirmPounds": 14624.31,
+          "actionablePounds": 3490.2
+        },
+        {
+          "ring": "ring-slow-1",
+          "pattern": "slow",
+          "delayHours": null,
+          "victimIntoFirmPounds": 17268.26,
+          "actionablePounds": 0
+        },
+        {
+          "ring": "ring-slow-2",
+          "pattern": "slow",
+          "delayHours": null,
+          "victimIntoFirmPounds": 8806.3,
+          "actionablePounds": 0
+        }
+      ]
+    },
+    {
+      "view": "consortium",
+      "mode": "online",
+      "ringsFlagged": 14,
+      "victimIntoFirmPounds": 232561.11,
+      "actionablePounds": 174662.57,
+      "actionablePct": 75.1,
+      "medianDelayHours": 3.1,
+      "perRing": [
+        {
+          "ring": "ring-collector-1",
+          "pattern": "collector",
+          "delayHours": 1.6,
+          "victimIntoFirmPounds": 27309.23,
+          "actionablePounds": 26852.24
+        },
+        {
+          "ring": "ring-collector-2",
+          "pattern": "collector",
+          "delayHours": 3.4,
+          "victimIntoFirmPounds": 11497.29,
+          "actionablePounds": 10044.13
+        },
+        {
+          "ring": "ring-collector-3",
+          "pattern": "collector",
+          "delayHours": 1.6,
+          "victimIntoFirmPounds": 36567.87,
+          "actionablePounds": 35986.22
+        },
+        {
+          "ring": "ring-collector-4",
+          "pattern": "collector",
+          "delayHours": 5.5,
+          "victimIntoFirmPounds": 11377.08,
+          "actionablePounds": 11077.09
+        },
+        {
+          "ring": "ring-collector-5",
+          "pattern": "collector",
+          "delayHours": 5,
+          "victimIntoFirmPounds": 16524.74,
+          "actionablePounds": 12689.33
+        },
+        {
+          "ring": "ring-chain-1",
+          "pattern": "chain",
+          "delayHours": 3.3,
+          "victimIntoFirmPounds": 9967.06,
+          "actionablePounds": 5252.97
+        },
+        {
+          "ring": "ring-chain-2",
+          "pattern": "chain",
+          "delayHours": 1.9,
+          "victimIntoFirmPounds": 23935.95,
+          "actionablePounds": 23935.95
+        },
+        {
+          "ring": "ring-chain-3",
+          "pattern": "chain",
+          "delayHours": 4.6,
+          "victimIntoFirmPounds": 6747.73,
+          "actionablePounds": 3758.43
+        },
+        {
+          "ring": "ring-chain-4",
+          "pattern": "chain",
+          "delayHours": 4,
+          "victimIntoFirmPounds": 12231.61,
+          "actionablePounds": 8714.86
+        },
+        {
+          "ring": "ring-shared-device-1",
+          "pattern": "shared-device",
+          "delayHours": 0.5,
+          "victimIntoFirmPounds": 9499.97,
+          "actionablePounds": 7234.79
+        },
+        {
+          "ring": "ring-shared-device-2",
+          "pattern": "shared-device",
+          "delayHours": 3,
+          "victimIntoFirmPounds": 8178.78,
+          "actionablePounds": 7323.18
+        },
+        {
+          "ring": "ring-shared-device-3",
+          "pattern": "shared-device",
+          "delayHours": 3.6,
+          "victimIntoFirmPounds": 5103.87,
+          "actionablePounds": 3659.28
+        },
+        {
+          "ring": "ring-distributor-1",
+          "pattern": "distributor",
+          "delayHours": 1,
+          "victimIntoFirmPounds": 12921.06,
+          "actionablePounds": 5817.96
+        },
+        {
+          "ring": "ring-distributor-2",
+          "pattern": "distributor",
+          "delayHours": 0.9,
+          "victimIntoFirmPounds": 14624.31,
+          "actionablePounds": 12316.14
+        },
+        {
+          "ring": "ring-slow-1",
+          "pattern": "slow",
+          "delayHours": null,
+          "victimIntoFirmPounds": 17268.26,
+          "actionablePounds": 0
+        },
+        {
+          "ring": "ring-slow-2",
+          "pattern": "slow",
+          "delayHours": null,
+          "victimIntoFirmPounds": 8806.3,
+          "actionablePounds": 0
+        }
+      ]
+    },
+    {
+      "view": "consortium",
+      "mode": "hourly",
+      "ringsFlagged": 14,
+      "victimIntoFirmPounds": 232561.11,
+      "actionablePounds": 174233.96,
+      "actionablePct": 74.92,
+      "medianDelayHours": 3.5,
+      "perRing": [
+        {
+          "ring": "ring-collector-1",
+          "pattern": "collector",
+          "delayHours": 2.3,
+          "victimIntoFirmPounds": 27309.23,
+          "actionablePounds": 26852.24
+        },
+        {
+          "ring": "ring-collector-2",
+          "pattern": "collector",
+          "delayHours": 3.9,
+          "victimIntoFirmPounds": 11497.29,
+          "actionablePounds": 10044.13
+        },
+        {
+          "ring": "ring-collector-3",
+          "pattern": "collector",
+          "delayHours": 2.2,
+          "victimIntoFirmPounds": 36567.87,
+          "actionablePounds": 36109.45
+        },
+        {
+          "ring": "ring-collector-4",
+          "pattern": "collector",
+          "delayHours": 5.5,
+          "victimIntoFirmPounds": 11377.08,
+          "actionablePounds": 11077.09
+        },
+        {
+          "ring": "ring-collector-5",
+          "pattern": "collector",
+          "delayHours": 5.7,
+          "victimIntoFirmPounds": 16524.74,
+          "actionablePounds": 12689.33
+        },
+        {
+          "ring": "ring-chain-1",
+          "pattern": "chain",
+          "delayHours": 3.4,
+          "victimIntoFirmPounds": 9967.06,
+          "actionablePounds": 5252.97
+        },
+        {
+          "ring": "ring-chain-2",
+          "pattern": "chain",
+          "delayHours": 2.1,
+          "victimIntoFirmPounds": 23935.95,
+          "actionablePounds": 23935.95
+        },
+        {
+          "ring": "ring-chain-3",
+          "pattern": "chain",
+          "delayHours": 4.7,
+          "victimIntoFirmPounds": 6747.73,
+          "actionablePounds": 3758.43
+        },
+        {
+          "ring": "ring-chain-4",
+          "pattern": "chain",
+          "delayHours": 4.6,
+          "victimIntoFirmPounds": 12231.61,
+          "actionablePounds": 8714.86
+        },
+        {
+          "ring": "ring-shared-device-1",
+          "pattern": "shared-device",
+          "delayHours": 1.4,
+          "victimIntoFirmPounds": 9499.97,
+          "actionablePounds": 7234.79
+        },
+        {
+          "ring": "ring-shared-device-2",
+          "pattern": "shared-device",
+          "delayHours": 3.9,
+          "victimIntoFirmPounds": 8178.78,
+          "actionablePounds": 7323.18
+        },
+        {
+          "ring": "ring-shared-device-3",
+          "pattern": "shared-device",
+          "delayHours": 3.6,
+          "victimIntoFirmPounds": 5103.87,
+          "actionablePounds": 3659.28
+        },
+        {
+          "ring": "ring-distributor-1",
+          "pattern": "distributor",
+          "delayHours": 2,
+          "victimIntoFirmPounds": 12921.06,
+          "actionablePounds": 5266.12
+        },
+        {
+          "ring": "ring-distributor-2",
+          "pattern": "distributor",
+          "delayHours": 1.9,
+          "victimIntoFirmPounds": 14624.31,
+          "actionablePounds": 12316.14
+        },
+        {
+          "ring": "ring-slow-1",
+          "pattern": "slow",
+          "delayHours": null,
+          "victimIntoFirmPounds": 17268.26,
+          "actionablePounds": 0
+        },
+        {
+          "ring": "ring-slow-2",
+          "pattern": "slow",
+          "delayHours": null,
+          "victimIntoFirmPounds": 8806.3,
+          "actionablePounds": 0
+        }
+      ]
+    },
+    {
+      "view": "consortium",
+      "mode": "nightly",
+      "ringsFlagged": 14,
+      "victimIntoFirmPounds": 232561.11,
+      "actionablePounds": 118371.94,
+      "actionablePct": 50.9,
+      "medianDelayHours": 18.1,
+      "perRing": [
+        {
+          "ring": "ring-collector-1",
+          "pattern": "collector",
+          "delayHours": 15.3,
+          "victimIntoFirmPounds": 27309.23,
+          "actionablePounds": 16728.22
+        },
+        {
+          "ring": "ring-collector-2",
+          "pattern": "collector",
+          "delayHours": 20.9,
+          "victimIntoFirmPounds": 11497.29,
+          "actionablePounds": 6043.91
+        },
+        {
+          "ring": "ring-collector-3",
+          "pattern": "collector",
+          "delayHours": 21.2,
+          "victimIntoFirmPounds": 36567.87,
+          "actionablePounds": 27927.5
+        },
+        {
+          "ring": "ring-collector-4",
+          "pattern": "collector",
+          "delayHours": 7.5,
+          "victimIntoFirmPounds": 11377.08,
+          "actionablePounds": 11183.59
+        },
+        {
+          "ring": "ring-collector-5",
+          "pattern": "collector",
+          "delayHours": 27.7,
+          "victimIntoFirmPounds": 16524.74,
+          "actionablePounds": 11271.56
+        },
+        {
+          "ring": "ring-chain-1",
+          "pattern": "chain",
+          "delayHours": 8.4,
+          "victimIntoFirmPounds": 9967.06,
+          "actionablePounds": 509.12
+        },
+        {
+          "ring": "ring-chain-2",
+          "pattern": "chain",
+          "delayHours": 21.1,
+          "victimIntoFirmPounds": 23935.95,
+          "actionablePounds": 11714.46
+        },
+        {
+          "ring": "ring-chain-3",
+          "pattern": "chain",
+          "delayHours": 12.7,
+          "victimIntoFirmPounds": 6747.73,
+          "actionablePounds": 674.76
+        },
+        {
+          "ring": "ring-chain-4",
+          "pattern": "chain",
+          "delayHours": 21.6,
+          "victimIntoFirmPounds": 12231.61,
+          "actionablePounds": 8714.86
+        },
+        {
+          "ring": "ring-shared-device-1",
+          "pattern": "shared-device",
+          "delayHours": 22.4,
+          "victimIntoFirmPounds": 9499.97,
+          "actionablePounds": 7234.79
+        },
+        {
+          "ring": "ring-shared-device-2",
+          "pattern": "shared-device",
+          "delayHours": 13.9,
+          "victimIntoFirmPounds": 8178.78,
+          "actionablePounds": 7323.18
+        },
+        {
+          "ring": "ring-shared-device-3",
+          "pattern": "shared-device",
+          "delayHours": 7.6,
+          "victimIntoFirmPounds": 5103.87,
+          "actionablePounds": 3659.28
+        },
+        {
+          "ring": "ring-distributor-1",
+          "pattern": "distributor",
+          "delayHours": 22,
+          "victimIntoFirmPounds": 12921.06,
+          "actionablePounds": 1896.51
+        },
+        {
+          "ring": "ring-distributor-2",
+          "pattern": "distributor",
+          "delayHours": 8.9,
+          "victimIntoFirmPounds": 14624.31,
+          "actionablePounds": 3490.2
+        },
+        {
+          "ring": "ring-slow-1",
+          "pattern": "slow",
+          "delayHours": null,
+          "victimIntoFirmPounds": 17268.26,
+          "actionablePounds": 0
+        },
+        {
+          "ring": "ring-slow-2",
+          "pattern": "slow",
+          "delayHours": null,
+          "victimIntoFirmPounds": 8806.3,
+          "actionablePounds": 0
+        }
+      ]
+    }
+  ],
+  "fastMules": [
+    {
+      "mode": "online",
+      "hopDelayMinutes": [
+        1,
+        15
+      ],
+      "ringsFlagged": 12,
+      "confusion": {
+        "tp": 32,
+        "fp": 5,
+        "fn": 11,
+        "tn": 2410,
+        "precision": 0.8649,
+        "recall": 0.7442
+      },
+      "actionablePct": 67.38,
+      "actionablePounds": 156706.17,
+      "victimIntoFirmPounds": 232561.11,
+      "medianDelayHours": 0.3
+    },
+    {
+      "mode": "hourly",
+      "hopDelayMinutes": [
+        1,
+        15
+      ],
+      "ringsFlagged": 12,
+      "confusion": {
+        "tp": 32,
+        "fp": 5,
+        "fn": 11,
+        "tn": 2410,
+        "precision": 0.8649,
+        "recall": 0.7442
+      },
+      "actionablePct": 61.89,
+      "actionablePounds": 143940.27,
+      "victimIntoFirmPounds": 232561.11,
+      "medianDelayHours": 0.8
+    },
+    {
+      "mode": "nightly",
+      "hopDelayMinutes": [
+        1,
+        15
+      ],
+      "ringsFlagged": 12,
+      "confusion": {
+        "tp": 32,
+        "fp": 5,
+        "fn": 11,
+        "tn": 2410,
+        "precision": 0.8649,
+        "recall": 0.7442
+      },
+      "actionablePct": 44.6,
+      "actionablePounds": 103732.58,
+      "victimIntoFirmPounds": 232561.11,
+      "medianDelayHours": 18.1
+    }
+  ],
+  "heldOut": [
+    {
+      "seed": 28,
+      "confusion": {
+        "tp": 35,
+        "fp": 3,
+        "fn": 8,
+        "tn": 2412,
+        "precision": 0.9211,
+        "recall": 0.814
+      },
+      "ringsFound": 13,
+      "falsePositivesByRole": {
+        "ordinary": 0,
+        "family": 0,
+        "landlord": 0,
+        "letting-agent": 0,
+        "merchant": 0,
+        "shuffler": 0,
+        "organiser": 3,
+        "payroll": 0
+      }
+    },
+    {
+      "seed": 29,
+      "confusion": {
+        "tp": 34,
+        "fp": 2,
+        "fn": 9,
+        "tn": 2413,
+        "precision": 0.9444,
+        "recall": 0.7907
+      },
+      "ringsFound": 12,
+      "falsePositivesByRole": {
+        "ordinary": 0,
+        "family": 0,
+        "landlord": 0,
+        "letting-agent": 0,
+        "merchant": 0,
+        "shuffler": 0,
+        "organiser": 2,
+        "payroll": 0
+      }
+    },
+    {
+      "seed": 30,
+      "confusion": {
+        "tp": 32,
+        "fp": 1,
+        "fn": 9,
+        "tn": 2414,
+        "precision": 0.9697,
+        "recall": 0.7805
+      },
+      "ringsFound": 13,
+      "falsePositivesByRole": {
+        "ordinary": 0,
+        "family": 0,
+        "landlord": 0,
+        "letting-agent": 0,
+        "merchant": 0,
+        "shuffler": 0,
+        "organiser": 1,
+        "payroll": 0
+      }
+    }
+  ],
+  "baselines": [
+    {
+      "baseline": "many-senders",
+      "flagged": 151,
+      "confusion": {
+        "tp": 6,
+        "fp": 145,
+        "fn": 37,
+        "tn": 2270,
+        "precision": 0.0397,
+        "recall": 0.1395
+      },
+      "ringsFound": 6,
+      "falsePositivesByRole": {
+        "ordinary": 0,
+        "family": 0,
+        "landlord": 36,
+        "letting-agent": 20,
+        "merchant": 60,
+        "shuffler": 0,
+        "organiser": 29,
+        "payroll": 0
+      }
+    },
+    {
+      "baseline": "high-outflow",
+      "flagged": 138,
+      "confusion": {
+        "tp": 25,
+        "fp": 113,
+        "fn": 18,
+        "tn": 2302,
+        "precision": 0.1812,
+        "recall": 0.5814
+      },
+      "ringsFound": 13,
+      "falsePositivesByRole": {
+        "ordinary": 0,
+        "family": 0,
+        "landlord": 29,
+        "letting-agent": 20,
+        "merchant": 39,
+        "shuffler": 0,
+        "organiser": 0,
+        "payroll": 25
+      }
+    },
+    {
+      "baseline": "pass-through-only",
+      "flagged": 171,
+      "confusion": {
+        "tp": 37,
+        "fp": 134,
+        "fn": 6,
+        "tn": 2281,
+        "precision": 0.2164,
+        "recall": 0.8605
+      },
+      "ringsFound": 14,
+      "falsePositivesByRole": {
+        "ordinary": 0,
+        "family": 0,
+        "landlord": 0,
+        "letting-agent": 6,
+        "merchant": 0,
+        "shuffler": 119,
+        "organiser": 4,
+        "payroll": 5
+      }
+    }
+  ],
+  "mutations": [
+    {
+      "mutation": "no-hop-window",
+      "confusion": {
+        "tp": 35,
+        "fp": 7,
+        "fn": 8,
+        "tn": 2408,
+        "precision": 0.8333,
+        "recall": 0.814
+      },
+      "ringsFound": 14,
+      "ringsByPattern": {
+        "collector": {
+          "rings": 5,
+          "found": 5,
+          "accountsAtFirm": 9,
+          "flagged": 9
+        },
+        "chain": {
+          "rings": 4,
+          "found": 3,
+          "accountsAtFirm": 8,
+          "flagged": 7
+        },
+        "shared-device": {
+          "rings": 3,
+          "found": 2,
+          "accountsAtFirm": 14,
+          "flagged": 10
+        },
+        "distributor": {
+          "rings": 2,
+          "found": 2,
+          "accountsAtFirm": 7,
+          "flagged": 7
+        },
+        "slow": {
+          "rings": 2,
+          "found": 2,
+          "accountsAtFirm": 5,
+          "flagged": 2
+        }
+      },
+      "falsePositivesByRole": {
+        "ordinary": 0,
+        "family": 0,
+        "landlord": 0,
+        "letting-agent": 1,
+        "merchant": 0,
+        "shuffler": 0,
+        "organiser": 5,
+        "payroll": 1
+      }
+    },
+    {
+      "mutation": "no-new-counterparty",
+      "confusion": {
+        "tp": 32,
+        "fp": 18,
+        "fn": 11,
+        "tn": 2397,
+        "precision": 0.64,
+        "recall": 0.7442
+      },
+      "ringsFound": 12,
+      "ringsByPattern": {
+        "collector": {
+          "rings": 5,
+          "found": 5,
+          "accountsAtFirm": 9,
+          "flagged": 9
+        },
+        "chain": {
+          "rings": 4,
+          "found": 3,
+          "accountsAtFirm": 8,
+          "flagged": 7
+        },
+        "shared-device": {
+          "rings": 3,
+          "found": 2,
+          "accountsAtFirm": 14,
+          "flagged": 10
+        },
+        "distributor": {
+          "rings": 2,
+          "found": 2,
+          "accountsAtFirm": 7,
+          "flagged": 6
+        },
+        "slow": {
+          "rings": 2,
+          "found": 0,
+          "accountsAtFirm": 5,
+          "flagged": 0
+        }
+      },
+      "falsePositivesByRole": {
+        "ordinary": 0,
+        "family": 0,
+        "landlord": 0,
+        "letting-agent": 9,
+        "merchant": 0,
+        "shuffler": 0,
+        "organiser": 4,
+        "payroll": 5
+      }
+    },
+    {
+      "mutation": "no-time-order",
+      "confusion": {
+        "tp": 33,
+        "fp": 6,
+        "fn": 10,
+        "tn": 2409,
+        "precision": 0.8462,
+        "recall": 0.7674
+      },
+      "ringsFound": 13,
+      "ringsByPattern": {
+        "collector": {
+          "rings": 5,
+          "found": 5,
+          "accountsAtFirm": 9,
+          "flagged": 9
+        },
+        "chain": {
+          "rings": 4,
+          "found": 3,
+          "accountsAtFirm": 8,
+          "flagged": 7
+        },
+        "shared-device": {
+          "rings": 3,
+          "found": 2,
+          "accountsAtFirm": 14,
+          "flagged": 10
+        },
+        "distributor": {
+          "rings": 2,
+          "found": 2,
+          "accountsAtFirm": 7,
+          "flagged": 6
+        },
+        "slow": {
+          "rings": 2,
+          "found": 1,
+          "accountsAtFirm": 5,
+          "flagged": 1
+        }
+      },
+      "falsePositivesByRole": {
+        "ordinary": 0,
+        "family": 0,
+        "landlord": 0,
+        "letting-agent": 1,
+        "merchant": 0,
+        "shuffler": 0,
+        "organiser": 4,
+        "payroll": 1
+      }
+    },
+    {
+      "mutation": "no-amount-retention",
+      "confusion": {
+        "tp": 32,
+        "fp": 47,
+        "fn": 11,
+        "tn": 2368,
+        "precision": 0.4051,
+        "recall": 0.7442
+      },
+      "ringsFound": 12,
+      "ringsByPattern": {
+        "collector": {
+          "rings": 5,
+          "found": 5,
+          "accountsAtFirm": 9,
+          "flagged": 9
+        },
+        "chain": {
+          "rings": 4,
+          "found": 3,
+          "accountsAtFirm": 8,
+          "flagged": 7
+        },
+        "shared-device": {
+          "rings": 3,
+          "found": 2,
+          "accountsAtFirm": 14,
+          "flagged": 10
+        },
+        "distributor": {
+          "rings": 2,
+          "found": 2,
+          "accountsAtFirm": 7,
+          "flagged": 6
+        },
+        "slow": {
+          "rings": 2,
+          "found": 0,
+          "accountsAtFirm": 5,
+          "flagged": 0
+        }
+      },
+      "falsePositivesByRole": {
+        "ordinary": 0,
+        "family": 2,
+        "landlord": 0,
+        "letting-agent": 4,
+        "merchant": 33,
+        "shuffler": 0,
+        "organiser": 6,
+        "payroll": 2
+      }
+    },
+    {
+      "mutation": "no-device",
+      "confusion": {
+        "tp": 22,
+        "fp": 5,
+        "fn": 21,
+        "tn": 2410,
+        "precision": 0.8148,
+        "recall": 0.5116
+      },
+      "ringsFound": 10,
+      "ringsByPattern": {
+        "collector": {
+          "rings": 5,
+          "found": 5,
+          "accountsAtFirm": 9,
+          "flagged": 9
+        },
+        "chain": {
+          "rings": 4,
+          "found": 3,
+          "accountsAtFirm": 8,
+          "flagged": 7
+        },
+        "shared-device": {
+          "rings": 3,
+          "found": 0,
+          "accountsAtFirm": 14,
+          "flagged": 0
+        },
+        "distributor": {
+          "rings": 2,
+          "found": 2,
+          "accountsAtFirm": 7,
+          "flagged": 6
+        },
+        "slow": {
+          "rings": 2,
+          "found": 0,
+          "accountsAtFirm": 5,
+          "flagged": 0
+        }
+      },
+      "falsePositivesByRole": {
+        "ordinary": 0,
+        "family": 0,
+        "landlord": 0,
+        "letting-agent": 0,
+        "merchant": 0,
+        "shuffler": 0,
+        "organiser": 4,
+        "payroll": 1
+      }
+    }
+  ],
+  "review": {
+    "flaggedAccounts": 37,
+    "cases": 18,
+    "casesAllMules": 13,
+    "casesAllLegitimate": 5,
+    "casesMixed": 0,
+    "casesSpanningOneRingOnly": 13,
+    "caseSizes": [
+      5,
+      5,
+      4,
+      3,
+      3,
+      2,
+      2,
+      2,
+      2,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  "oracle": [
+    {
+      "view": "firm",
+      "accounts": 141,
+      "evaluations": 564,
+      "passThroughAgree": 564,
+      "chainAgree": 564,
+      "chainPositive": 15
+    },
+    {
+      "view": "consortium",
+      "accounts": 141,
+      "evaluations": 564,
+      "passThroughAgree": 564,
+      "chainAgree": 564,
+      "chainPositive": 23
+    }
+  ],
+  "workedExample": {
+    "ring": "ring-chain-1",
+    "pattern": "chain",
+    "members": [
+      "R-mule-1",
+      "R-mule-2",
+      "X-mule-3",
+      "X-mule-4"
+    ],
+    "firstMuleSignalsAtFlag": [
+      "pass-through",
+      "chain"
+    ],
+    "payments": [
+      {
+        "minuteFromFirst": 0,
+        "from": "victim-1",
+        "to": "R-mule-1",
+        "pounds": 9967.06,
+        "kind": "victim"
+      },
+      {
+        "minuteFromFirst": 145,
+        "from": "R-mule-1",
+        "to": "R-mule-2",
+        "pounds": 9744.56,
+        "kind": "mule-to-mule"
+      },
+      {
+        "minuteFromFirst": 198,
+        "from": "R-mule-2",
+        "to": "X-mule-3",
+        "pounds": 4743.85,
+        "kind": "mule-to-mule"
+      },
+      {
+        "minuteFromFirst": 214,
+        "from": "X-mule-3",
+        "to": "X-mule-4",
+        "pounds": 1455.23,
+        "kind": "mule-to-mule"
+      },
+      {
+        "minuteFromFirst": 237,
+        "from": "X-mule-3",
+        "to": "X-mule-4",
+        "pounds": 1455.23,
+        "kind": "mule-to-mule"
+      },
+      {
+        "minuteFromFirst": 250,
+        "from": "R-mule-2",
+        "to": "X-mule-3",
+        "pounds": 4743.85,
+        "kind": "mule-to-mule"
+      },
+      {
+        "minuteFromFirst": 258,
+        "from": "X-mule-4",
+        "to": "merchant-1",
+        "pounds": 475.38,
+        "kind": "cash-out"
+      },
+      {
+        "minuteFromFirst": 296,
+        "from": "X-mule-4",
+        "to": "merchant-2",
+        "pounds": 178.27,
+        "kind": "cash-out"
+      },
+      {
+        "minuteFromFirst": 329,
+        "from": "X-mule-4",
+        "to": "merchant-3",
+        "pounds": 178.27,
+        "kind": "cash-out"
+      },
+      {
+        "minuteFromFirst": 344,
+        "from": "X-mule-3",
+        "to": "X-mule-4",
+        "pounds": 2202.68,
+        "kind": "mule-to-mule"
+      },
+      {
+        "minuteFromFirst": 352,
+        "from": "X-mule-3",
+        "to": "X-mule-4",
+        "pounds": 1455.23,
+        "kind": "mule-to-mule"
+      },
+      {
+        "minuteFromFirst": 368,
+        "from": "X-mule-4",
+        "to": "merchant-4",
+        "pounds": 178.27,
+        "kind": "cash-out"
+      },
+      {
+        "minuteFromFirst": 374,
+        "from": "X-mule-4",
+        "to": "merchant-5",
+        "pounds": 475.38,
+        "kind": "cash-out"
+      },
+      {
+        "minuteFromFirst": 398,
+        "from": "X-mule-4",
+        "to": "merchant-6",
+        "pounds": 178.27,
+        "kind": "cash-out"
+      },
+      {
+        "minuteFromFirst": 429,
+        "from": "X-mule-3",
+        "to": "X-mule-4",
+        "pounds": 2202.68,
+        "kind": "mule-to-mule"
+      },
+      {
+        "minuteFromFirst": 454,
+        "from": "X-mule-4",
+        "to": "merchant-7",
+        "pounds": 539.66,
+        "kind": "cash-out"
+      },
+      {
+        "minuteFromFirst": 473,
+        "from": "X-mule-4",
+        "to": "merchant-5",
+        "pounds": 539.66,
+        "kind": "cash-out"
+      },
+      {
+        "minuteFromFirst": 475,
+        "from": "X-mule-4",
+        "to": "merchant-8",
+        "pounds": 178.27,
+        "kind": "cash-out"
+      },
+      {
+        "minuteFromFirst": 475,
+        "from": "X-mule-4",
+        "to": "merchant-9",
+        "pounds": 178.27,
+        "kind": "cash-out"
+      },
+      {
+        "minuteFromFirst": 483,
+        "from": "X-mule-4",
+        "to": "merchant-10",
+        "pounds": 719.54,
+        "kind": "cash-out"
+      },
+      {
+        "minuteFromFirst": 489,
+        "from": "X-mule-4",
+        "to": "merchant-3",
+        "pounds": 475.38,
+        "kind": "cash-out"
+      },
+      {
+        "minuteFromFirst": 522,
+        "from": "X-mule-4",
+        "to": "merchant-9",
+        "pounds": 178.27,
+        "kind": "cash-out"
+      },
+      {
+        "minuteFromFirst": 557,
+        "from": "X-mule-4",
+        "to": "merchant-11",
+        "pounds": 178.27,
+        "kind": "cash-out"
+      },
+      {
+        "minuteFromFirst": 563,
+        "from": "X-mule-4",
+        "to": "merchant-9",
+        "pounds": 719.54,
+        "kind": "cash-out"
+      },
+      {
+        "minuteFromFirst": 564,
+        "from": "X-mule-4",
+        "to": "merchant-12",
+        "pounds": 539.66,
+        "kind": "cash-out"
+      },
+      {
+        "minuteFromFirst": 592,
+        "from": "X-mule-4",
+        "to": "merchant-10",
+        "pounds": 539.66,
+        "kind": "cash-out"
+      },
+      {
+        "minuteFromFirst": 592,
+        "from": "X-mule-4",
+        "to": "merchant-13",
+        "pounds": 178.27,
+        "kind": "cash-out"
+      },
+      {
+        "minuteFromFirst": 618,
+        "from": "X-mule-4",
+        "to": "merchant-14",
+        "pounds": 178.27,
+        "kind": "cash-out"
+      },
+      {
+        "minuteFromFirst": 638,
+        "from": "X-mule-4",
+        "to": "merchant-15",
+        "pounds": 178.27,
+        "kind": "cash-out"
+      },
+      {
+        "minuteFromFirst": 659,
+        "from": "X-mule-4",
+        "to": "merchant-16",
+        "pounds": 178.27,
+        "kind": "cash-out"
+      },
+      {
+        "minuteFromFirst": 661,
+        "from": "X-mule-4",
+        "to": "merchant-17",
+        "pounds": 719.54,
+        "kind": "cash-out"
+      },
+      {
+        "minuteFromFirst": 672,
+        "from": "X-mule-4",
+        "to": "merchant-3",
+        "pounds": 178.27,
+        "kind": "cash-out"
+      },
+      {
+        "minuteFromFirst": 714,
+        "from": "X-mule-4",
+        "to": "merchant-7",
+        "pounds": 178.27,
+        "kind": "cash-out"
+      },
+      {
+        "minuteFromFirst": 785,
+        "from": "X-mule-4",
+        "to": "merchant-6",
+        "pounds": 178.27,
+        "kind": "cash-out"
+      },
+      {
+        "minuteFromFirst": 801,
+        "from": "X-mule-4",
+        "to": "merchant-15",
+        "pounds": 178.27,
+        "kind": "cash-out"
+      }
+    ],
+    "paymentsTotal": 35,
+    "byMode": [
+      {
+        "mode": "online",
+        "flaggedMinuteFromFirst": 198,
+        "actionablePounds": 5252.97,
+        "victimIntoFirmPounds": 9967.06
+      },
+      {
+        "mode": "hourly",
+        "flaggedMinuteFromFirst": 204,
+        "actionablePounds": 5252.97,
+        "victimIntoFirmPounds": 9967.06
+      },
+      {
+        "mode": "nightly",
+        "flaggedMinuteFromFirst": 504,
+        "actionablePounds": 509.12,
+        "victimIntoFirmPounds": 9967.06
+      }
+    ]
+  }
+}

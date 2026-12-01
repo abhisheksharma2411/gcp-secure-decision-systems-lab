@@ -14,6 +14,7 @@ Part of **Production Systems on Google Cloud**.
 | [`authorization-aware-rag`](modules/authorization-aware-rag) | 10 — Production RAG That Does Not Leak Data | Authorization applied before retrieval rather than after, with an experiment measuring what a post-filter still leaks through ranking and counts |
 | [`pci-aware-token-boundary`](modules/pci-aware-token-boundary) | 20 — Shrink the Cardholder Data Environment | Sensitive values are confined to an explicitly authorized boundary and replaced by a scope-reducing reference, with synthetic account numbers only |
 | [`monitoring-coverage-proof`](modules/monitoring-coverage-proof) | 26 — Prove Every Transaction Was Monitored | Every booked transaction reached monitoring and was evaluated by the rule that claims it, checked against the ledger per code; alert volume misses most planted gaps |
+| [`mule-network-graph`](modules/mule-network-graph) | 27 — Finding Money Mule Networks with Spanner Graph | Account-local graph queries find planted mule rings on the receiving side, with legitimate look-alikes, negative controls, an independent oracle, and a measure of what an hourly or nightly answer costs |
 
 Further modules are added as their articles are written. Each module is
 self-contained and exposes the same entry point:

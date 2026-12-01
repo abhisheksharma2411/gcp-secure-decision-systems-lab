@@ -1,0 +1,16 @@
+{
+  "name": "mule-network-graph",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Find money mule rings on the receiving side with account-local graph queries: pass-through, new-payer fan-in, time-ordered chains, fan-out and shared devices. Planted rings, legitimate look-alikes, negative controls, mutations and an independent oracle. Companion lab for Article 27. Synthetic data only.",
+  "license": "Apache-2.0",
+  "engines": { "node": ">=22.18.0" },
+  "scripts": {
+    "test": "node --test tests/world.test.ts tests/harness.test.ts tests/signals.test.ts tests/detection.test.ts tests/controls.test.ts tests/mutation.test.ts tests/oracle.test.ts",
+    "report": "node scripts/report.ts",
+    "verify": "make verify",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "devDependencies": { "@types/node": "^24.0.0", "typescript": "^5.9.0" }
+}

@@ -1,0 +1,8 @@
+-- NOT EXECUTED. TypeScript equivalent: newSenders() in src/signals.ts.
+-- Distinct payers in the last 48 hours who had never paid this account before.
+-- "Never before" is first_time_pair, set at write time from KnownPair.
+GRAPH MuleGraph
+MATCH (s:Account)-[t:Transfers]->(a:Account {id: @account})
+WHERE t.create_time >= TIMESTAMP_SUB(@now, INTERVAL 48 HOUR)
+  AND t.first_time_pair
+RETURN COUNT(DISTINCT s.id) AS new_senders;
