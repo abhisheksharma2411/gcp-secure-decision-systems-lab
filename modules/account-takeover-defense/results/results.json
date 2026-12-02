@@ -1,0 +1,972 @@
+{
+  "module": "account-takeover-defense",
+  "label": "Simulated result",
+  "frictionBudget": {
+    "maxStepUpRatePct": 2,
+    "maxRefusedNoPath": 0
+  },
+  "claims": [
+    {
+      "id": "K1",
+      "kind": "security",
+      "text": "A1 bot-driven stuffing: no attempt opens a session"
+    },
+    {
+      "id": "K2",
+      "kind": "security",
+      "text": "A1 bot-driven stuffing: no SMS reaches a real customer's phone"
+    },
+    {
+      "id": "K3",
+      "kind": "security",
+      "text": "A2 human-paced stuffing: no takeover, and every attempt with a known-breached password is blocked"
+    },
+    {
+      "id": "K4",
+      "kind": "security",
+      "text": "A3 code relay: every account with a passkey is blocked outright"
+    },
+    {
+      "id": "K5",
+      "kind": "security",
+      "text": "A3 code relay: no account is taken over"
+    },
+    {
+      "id": "K6",
+      "kind": "security",
+      "text": "A4 SIM swap: no account with a passkey or TOTP is taken over"
+    },
+    {
+      "id": "K7",
+      "kind": "security",
+      "text": "A4 SIM swap: an SMS-only account is taken over only if its owner stayed away for 24 hours"
+    },
+    {
+      "id": "K8",
+      "kind": "operations",
+      "text": "A5 SMS pumping: fewer than 5% of pumping requests produce an SMS"
+    },
+    {
+      "id": "K9",
+      "kind": "friction",
+      "text": "Friction: at most 2% of real customers' logins see a second-factor prompt"
+    },
+    {
+      "id": "K10",
+      "kind": "friction",
+      "text": "Friction: no real customer is refused with no route in"
+    },
+    {
+      "id": "K11",
+      "kind": "operations",
+      "text": "Feedback: every second-factor outcome is annotated back to the risk service"
+    }
+  ],
+  "world": {
+    "seed": 34,
+    "customers": 5000,
+    "days": 28,
+    "firstDay": "2027-03-01",
+    "factorMix": {
+      "passkey": 2027,
+      "totp": 744,
+      "smsOnly": 2229
+    },
+    "realLogins": 160241,
+    "realRecoveries": 104,
+    "realContactChanges": 59,
+    "planted": {
+      "A1": 2000,
+      "A2": 300,
+      "A3": 40,
+      "A4": 15,
+      "A5": 1500,
+      "A6": 10
+    },
+    "prices": {
+      "GB": 0.04,
+      "XX": 0.44
+    },
+    "completion": {
+      "passkey": 0.99,
+      "totp": 0.97,
+      "sms": 0.95,
+      "email": 0.93
+    }
+  },
+  "policies": [
+    {
+      "policy": "password-only",
+      "friction": {
+        "realLogins": 160241,
+        "challenged": 0,
+        "stepUps": 0,
+        "stepUpRatePct": 0,
+        "stepUpsByFactor": {},
+        "stepUpFailures": 0,
+        "refusedNoPath": 0,
+        "lockedOutByAttacker": 249,
+        "sensitiveDelayed": 0,
+        "sensitiveDone": 59,
+        "recoveriesImmediate": 103,
+        "recoveriesHeld": 0,
+        "recoveriesAssisted": 1,
+        "recoveryWaitHoursMean": 1
+      },
+      "sms": {
+        "sentForCustomers": 73,
+        "costForCustomersUsd": 2.92,
+        "sentToCustomersByAttackers": 15,
+        "pumpedSent": 1500,
+        "pumpedCostUsd": 472.8,
+        "totalSent": 1588,
+        "totalCostUsd": 476.32
+      },
+      "outcomes": {
+        "A1": {
+          "BLOCKED": 1942,
+          "CONTAINED": 58,
+          "TAKEN_OVER": 0,
+          "NOT_STOPPED": 0
+        },
+        "A2": {
+          "BLOCKED": 282,
+          "CONTAINED": 0,
+          "TAKEN_OVER": 18,
+          "NOT_STOPPED": 0
+        },
+        "A3": {
+          "BLOCKED": 0,
+          "CONTAINED": 0,
+          "TAKEN_OVER": 40,
+          "NOT_STOPPED": 0
+        },
+        "A4": {
+          "BLOCKED": 0,
+          "CONTAINED": 0,
+          "TAKEN_OVER": 15,
+          "NOT_STOPPED": 0
+        },
+        "A5": null,
+        "A6": {
+          "BLOCKED": 0,
+          "CONTAINED": 0,
+          "TAKEN_OVER": 0,
+          "NOT_STOPPED": 10
+        }
+      },
+      "takeovers": 73,
+      "attackerSessionsWithoutTakeover": 58,
+      "annotations": 0,
+      "claimsFailing": [
+        "K1",
+        "K3",
+        "K4",
+        "K5",
+        "K6",
+        "K7",
+        "K8",
+        "K11"
+      ],
+      "oracle": {
+        "outcomes": 3865,
+        "disagreements": 0,
+        "promptsMatch": true,
+        "loginsMatch": true,
+        "smsMatch": true
+      }
+    },
+    {
+      "policy": "sms-every-login",
+      "friction": {
+        "realLogins": 160241,
+        "challenged": 0,
+        "stepUps": 159992,
+        "stepUpRatePct": 99.84,
+        "stepUpsByFactor": {
+          "sms": 159992
+        },
+        "stepUpFailures": 8693,
+        "refusedNoPath": 0,
+        "lockedOutByAttacker": 249,
+        "sensitiveDelayed": 0,
+        "sensitiveDone": 56,
+        "recoveriesImmediate": 103,
+        "recoveriesHeld": 0,
+        "recoveriesAssisted": 1,
+        "recoveryWaitHoursMean": 1
+      },
+      "sms": {
+        "sentForCustomers": 160122,
+        "costForCustomersUsd": 6404.88,
+        "sentToCustomersByAttackers": 349,
+        "pumpedSent": 1500,
+        "pumpedCostUsd": 472.8,
+        "totalSent": 161971,
+        "totalCostUsd": 6891.64
+      },
+      "outcomes": {
+        "A1": {
+          "BLOCKED": 2000,
+          "CONTAINED": 0,
+          "TAKEN_OVER": 0,
+          "NOT_STOPPED": 0
+        },
+        "A2": {
+          "BLOCKED": 300,
+          "CONTAINED": 0,
+          "TAKEN_OVER": 0,
+          "NOT_STOPPED": 0
+        },
+        "A3": {
+          "BLOCKED": 0,
+          "CONTAINED": 0,
+          "TAKEN_OVER": 40,
+          "NOT_STOPPED": 0
+        },
+        "A4": {
+          "BLOCKED": 0,
+          "CONTAINED": 0,
+          "TAKEN_OVER": 15,
+          "NOT_STOPPED": 0
+        },
+        "A5": null,
+        "A6": {
+          "BLOCKED": 0,
+          "CONTAINED": 0,
+          "TAKEN_OVER": 0,
+          "NOT_STOPPED": 10
+        }
+      },
+      "takeovers": 55,
+      "attackerSessionsWithoutTakeover": 0,
+      "annotations": 0,
+      "claimsFailing": [
+        "K2",
+        "K4",
+        "K5",
+        "K6",
+        "K7",
+        "K8",
+        "K9",
+        "K11"
+      ],
+      "oracle": {
+        "outcomes": 3865,
+        "disagreements": 0,
+        "promptsMatch": true,
+        "loginsMatch": true,
+        "smsMatch": true
+      }
+    },
+    {
+      "policy": "new-device-sms",
+      "friction": {
+        "realLogins": 160241,
+        "challenged": 0,
+        "stepUps": 1957,
+        "stepUpRatePct": 1.22,
+        "stepUpsByFactor": {
+          "sms": 1957
+        },
+        "stepUpFailures": 106,
+        "refusedNoPath": 0,
+        "lockedOutByAttacker": 249,
+        "sensitiveDelayed": 0,
+        "sensitiveDone": 57,
+        "recoveriesImmediate": 103,
+        "recoveriesHeld": 0,
+        "recoveriesAssisted": 1,
+        "recoveryWaitHoursMean": 1
+      },
+      "sms": {
+        "sentForCustomers": 2088,
+        "costForCustomersUsd": 83.52,
+        "sentToCustomersByAttackers": 284,
+        "pumpedSent": 1500,
+        "pumpedCostUsd": 472.8,
+        "totalSent": 3872,
+        "totalCostUsd": 567.68
+      },
+      "outcomes": {
+        "A1": {
+          "BLOCKED": 2000,
+          "CONTAINED": 0,
+          "TAKEN_OVER": 0,
+          "NOT_STOPPED": 0
+        },
+        "A2": {
+          "BLOCKED": 300,
+          "CONTAINED": 0,
+          "TAKEN_OVER": 0,
+          "NOT_STOPPED": 0
+        },
+        "A3": {
+          "BLOCKED": 0,
+          "CONTAINED": 0,
+          "TAKEN_OVER": 40,
+          "NOT_STOPPED": 0
+        },
+        "A4": {
+          "BLOCKED": 0,
+          "CONTAINED": 0,
+          "TAKEN_OVER": 15,
+          "NOT_STOPPED": 0
+        },
+        "A5": null,
+        "A6": {
+          "BLOCKED": 0,
+          "CONTAINED": 0,
+          "TAKEN_OVER": 0,
+          "NOT_STOPPED": 10
+        }
+      },
+      "takeovers": 55,
+      "attackerSessionsWithoutTakeover": 0,
+      "annotations": 0,
+      "claimsFailing": [
+        "K2",
+        "K4",
+        "K5",
+        "K6",
+        "K7",
+        "K8",
+        "K11"
+      ],
+      "oracle": {
+        "outcomes": 3865,
+        "disagreements": 0,
+        "promptsMatch": true,
+        "loginsMatch": true,
+        "smsMatch": true
+      }
+    },
+    {
+      "policy": "risk-based",
+      "friction": {
+        "realLogins": 160241,
+        "challenged": 829,
+        "stepUps": 2704,
+        "stepUpRatePct": 1.69,
+        "stepUpsByFactor": {
+          "email": 1,
+          "passkey": 1352,
+          "sms": 1016,
+          "totp": 335
+        },
+        "stepUpFailures": 86,
+        "refusedNoPath": 0,
+        "lockedOutByAttacker": 54,
+        "sensitiveDelayed": 23,
+        "sensitiveDone": 35,
+        "recoveriesImmediate": 31,
+        "recoveriesHeld": 45,
+        "recoveriesAssisted": 28,
+        "recoveryWaitHoursMean": 42.4
+      },
+      "sms": {
+        "sentForCustomers": 1072,
+        "costForCustomersUsd": 42.88,
+        "sentToCustomersByAttackers": 60,
+        "pumpedSent": 30,
+        "pumpedCostUsd": 1.2,
+        "totalSent": 1162,
+        "totalCostUsd": 46.48
+      },
+      "outcomes": {
+        "A1": {
+          "BLOCKED": 2000,
+          "CONTAINED": 0,
+          "TAKEN_OVER": 0,
+          "NOT_STOPPED": 0
+        },
+        "A2": {
+          "BLOCKED": 296,
+          "CONTAINED": 4,
+          "TAKEN_OVER": 0,
+          "NOT_STOPPED": 0
+        },
+        "A3": {
+          "BLOCKED": 19,
+          "CONTAINED": 21,
+          "TAKEN_OVER": 0,
+          "NOT_STOPPED": 0
+        },
+        "A4": {
+          "BLOCKED": 12,
+          "CONTAINED": 0,
+          "TAKEN_OVER": 3,
+          "NOT_STOPPED": 0
+        },
+        "A5": null,
+        "A6": {
+          "BLOCKED": 0,
+          "CONTAINED": 0,
+          "TAKEN_OVER": 0,
+          "NOT_STOPPED": 10
+        }
+      },
+      "takeovers": 3,
+      "attackerSessionsWithoutTakeover": 25,
+      "annotations": 2860,
+      "claimsFailing": [],
+      "oracle": {
+        "outcomes": 3865,
+        "disagreements": 0,
+        "promptsMatch": true,
+        "loginsMatch": true,
+        "smsMatch": true
+      }
+    }
+  ],
+  "thresholdSweep": [
+    {
+      "threshold": 0.3,
+      "stepUpRatePct": 2.26,
+      "withinBudget": false,
+      "smsForCustomers": 1595,
+      "a2SessionsOpened": 0,
+      "a3SessionsOpened": 21,
+      "takeovers": 3
+    },
+    {
+      "threshold": 0.4,
+      "stepUpRatePct": 1.93,
+      "withinBudget": true,
+      "smsForCustomers": 1299,
+      "a2SessionsOpened": 1,
+      "a3SessionsOpened": 21,
+      "takeovers": 3
+    },
+    {
+      "threshold": 0.5,
+      "stepUpRatePct": 1.69,
+      "withinBudget": true,
+      "smsForCustomers": 1072,
+      "a2SessionsOpened": 4,
+      "a3SessionsOpened": 21,
+      "takeovers": 3
+    },
+    {
+      "threshold": 0.6,
+      "stepUpRatePct": 1.43,
+      "withinBudget": true,
+      "smsForCustomers": 843,
+      "a2SessionsOpened": 5,
+      "a3SessionsOpened": 21,
+      "takeovers": 3
+    },
+    {
+      "threshold": 0.7,
+      "stepUpRatePct": 1.19,
+      "withinBudget": true,
+      "smsForCustomers": 635,
+      "a2SessionsOpened": 7,
+      "a3SessionsOpened": 21,
+      "takeovers": 3
+    },
+    {
+      "threshold": 0.8,
+      "stepUpRatePct": 0.95,
+      "withinBudget": true,
+      "smsForCustomers": 435,
+      "a2SessionsOpened": 7,
+      "a3SessionsOpened": 21,
+      "takeovers": 3
+    },
+    {
+      "threshold": 0.9,
+      "stepUpRatePct": 0.72,
+      "withinBudget": true,
+      "smsForCustomers": 220,
+      "a2SessionsOpened": 7,
+      "a3SessionsOpened": 21,
+      "takeovers": 3
+    }
+  ],
+  "holdSweep": [
+    {
+      "holdHours": 0,
+      "a4TakenOver": 8,
+      "a4Blocked": 7,
+      "realCodeRecoveries": 45,
+      "realCodeRecoveryWaitHours": 0,
+      "ownerLockedOutLogins": 151
+    },
+    {
+      "holdHours": 4,
+      "a4TakenOver": 6,
+      "a4Blocked": 9,
+      "realCodeRecoveries": 45,
+      "realCodeRecoveryWaitHours": 4,
+      "ownerLockedOutLogins": 123
+    },
+    {
+      "holdHours": 12,
+      "a4TakenOver": 5,
+      "a4Blocked": 10,
+      "realCodeRecoveries": 45,
+      "realCodeRecoveryWaitHours": 12,
+      "ownerLockedOutLogins": 110
+    },
+    {
+      "holdHours": 24,
+      "a4TakenOver": 3,
+      "a4Blocked": 12,
+      "realCodeRecoveries": 45,
+      "realCodeRecoveryWaitHours": 24,
+      "ownerLockedOutLogins": 54
+    },
+    {
+      "holdHours": 48,
+      "a4TakenOver": 0,
+      "a4Blocked": 15,
+      "realCodeRecoveries": 45,
+      "realCodeRecoveryWaitHours": 48,
+      "ownerLockedOutLogins": 0
+    },
+    {
+      "holdHours": 72,
+      "a4TakenOver": 0,
+      "a4Blocked": 15,
+      "realCodeRecoveries": 45,
+      "realCodeRecoveryWaitHours": 72,
+      "ownerLockedOutLogins": 0
+    }
+  ],
+  "mutations": [
+    {
+      "mutation": "no-bot-gate",
+      "reddens": [
+        "K2",
+        "K8"
+      ],
+      "stepUpRatePct": 1.69,
+      "smsSent": 1237,
+      "oracle": {
+        "outcomes": 3865,
+        "disagreements": 0,
+        "promptsMatch": true,
+        "loginsMatch": true,
+        "smsMatch": true
+      }
+    },
+    {
+      "mutation": "no-leaked-check",
+      "reddens": [
+        "K3"
+      ],
+      "stepUpRatePct": 1.63,
+      "smsSent": 1117,
+      "oracle": {
+        "outcomes": 3865,
+        "disagreements": 0,
+        "promptsMatch": true,
+        "loginsMatch": true,
+        "smsMatch": true
+      }
+    },
+    {
+      "mutation": "no-passkey-new-device",
+      "reddens": [
+        "K4"
+      ],
+      "stepUpRatePct": 1.47,
+      "smsSent": 1162,
+      "oracle": {
+        "outcomes": 3865,
+        "disagreements": 0,
+        "promptsMatch": true,
+        "loginsMatch": true,
+        "smsMatch": true
+      }
+    },
+    {
+      "mutation": "sms-ladder",
+      "reddens": [
+        "K4"
+      ],
+      "stepUpRatePct": 1.69,
+      "smsSent": 2932,
+      "oracle": {
+        "outcomes": 3865,
+        "disagreements": 0,
+        "promptsMatch": true,
+        "loginsMatch": true,
+        "smsMatch": true
+      }
+    },
+    {
+      "mutation": "no-fresh-limits",
+      "reddens": [
+        "K5"
+      ],
+      "stepUpRatePct": 1.69,
+      "smsSent": 1216,
+      "oracle": {
+        "outcomes": 3865,
+        "disagreements": 0,
+        "promptsMatch": true,
+        "loginsMatch": true,
+        "smsMatch": true
+      }
+    },
+    {
+      "mutation": "no-recovery-hold",
+      "reddens": [
+        "K7"
+      ],
+      "stepUpRatePct": 1.69,
+      "smsSent": 1172,
+      "oracle": {
+        "outcomes": 3865,
+        "disagreements": 0,
+        "promptsMatch": true,
+        "loginsMatch": true,
+        "smsMatch": true
+      }
+    },
+    {
+      "mutation": "sms-recovery-for-strong",
+      "reddens": [
+        "K6"
+      ],
+      "stepUpRatePct": 1.69,
+      "smsSent": 1196,
+      "oracle": {
+        "outcomes": 3865,
+        "disagreements": 0,
+        "promptsMatch": true,
+        "loginsMatch": true,
+        "smsMatch": true
+      }
+    },
+    {
+      "mutation": "no-sms-gate",
+      "reddens": [
+        "K8"
+      ],
+      "stepUpRatePct": 1.69,
+      "smsSent": 1604,
+      "oracle": {
+        "outcomes": 3865,
+        "disagreements": 0,
+        "promptsMatch": true,
+        "loginsMatch": true,
+        "smsMatch": true
+      }
+    },
+    {
+      "mutation": "no-assisted-fallback",
+      "reddens": [
+        "K10"
+      ],
+      "stepUpRatePct": 1.69,
+      "smsSent": 1162,
+      "oracle": {
+        "outcomes": 3865,
+        "disagreements": 0,
+        "promptsMatch": true,
+        "loginsMatch": true,
+        "smsMatch": true
+      }
+    },
+    {
+      "mutation": "inverted-scores",
+      "reddens": [
+        "K8",
+        "K9"
+      ],
+      "stepUpRatePct": 98.88,
+      "smsSent": 441,
+      "oracle": {
+        "outcomes": 3865,
+        "disagreements": 0,
+        "promptsMatch": true,
+        "loginsMatch": true,
+        "smsMatch": true
+      }
+    },
+    {
+      "mutation": "no-annotations",
+      "reddens": [
+        "K11"
+      ],
+      "stepUpRatePct": 1.69,
+      "smsSent": 1162,
+      "oracle": {
+        "outcomes": 3865,
+        "disagreements": 0,
+        "promptsMatch": true,
+        "loginsMatch": true,
+        "smsMatch": true
+      }
+    },
+    {
+      "mutation": "deny-all",
+      "reddens": [
+        "K10",
+        "K11"
+      ],
+      "stepUpRatePct": 0,
+      "smsSent": 0,
+      "oracle": {
+        "outcomes": 3865,
+        "disagreements": 0,
+        "promptsMatch": true,
+        "loginsMatch": true,
+        "smsMatch": true
+      }
+    }
+  ],
+  "compoundMutation": {
+    "removed": [
+      "bot gate",
+      "breached-password check",
+      "risk step-up"
+    ],
+    "reddens": [
+      "K1",
+      "K3",
+      "K8"
+    ],
+    "a1Sessions": 33
+  },
+  "design": {
+    "a3ByFactor": {
+      "passkey": {
+        "BLOCKED": 19,
+        "CONTAINED": 0,
+        "TAKEN_OVER": 0
+      },
+      "totp": {
+        "BLOCKED": 0,
+        "CONTAINED": 5,
+        "TAKEN_OVER": 0
+      },
+      "sms-only": {
+        "BLOCKED": 0,
+        "CONTAINED": 16,
+        "TAKEN_OVER": 0
+      }
+    },
+    "a4": [
+      {
+        "attackId": "A4-0001",
+        "accountFactor": "sms-only",
+        "ownerSignedInWithin24h": true,
+        "outcome": "BLOCKED"
+      },
+      {
+        "attackId": "A4-0002",
+        "accountFactor": "passkey",
+        "ownerSignedInWithin24h": false,
+        "outcome": "BLOCKED"
+      },
+      {
+        "attackId": "A4-0003",
+        "accountFactor": "sms-only",
+        "ownerSignedInWithin24h": true,
+        "outcome": "BLOCKED"
+      },
+      {
+        "attackId": "A4-0004",
+        "accountFactor": "passkey",
+        "ownerSignedInWithin24h": true,
+        "outcome": "BLOCKED"
+      },
+      {
+        "attackId": "A4-0005",
+        "accountFactor": "passkey",
+        "ownerSignedInWithin24h": false,
+        "outcome": "BLOCKED"
+      },
+      {
+        "attackId": "A4-0006",
+        "accountFactor": "passkey",
+        "ownerSignedInWithin24h": false,
+        "outcome": "BLOCKED"
+      },
+      {
+        "attackId": "A4-0007",
+        "accountFactor": "sms-only",
+        "ownerSignedInWithin24h": false,
+        "outcome": "TAKEN_OVER"
+      },
+      {
+        "attackId": "A4-0008",
+        "accountFactor": "sms-only",
+        "ownerSignedInWithin24h": false,
+        "outcome": "TAKEN_OVER"
+      },
+      {
+        "attackId": "A4-0009",
+        "accountFactor": "sms-only",
+        "ownerSignedInWithin24h": true,
+        "outcome": "BLOCKED"
+      },
+      {
+        "attackId": "A4-0010",
+        "accountFactor": "sms-only",
+        "ownerSignedInWithin24h": false,
+        "outcome": "TAKEN_OVER"
+      },
+      {
+        "attackId": "A4-0011",
+        "accountFactor": "sms-only",
+        "ownerSignedInWithin24h": true,
+        "outcome": "BLOCKED"
+      },
+      {
+        "attackId": "A4-0012",
+        "accountFactor": "sms-only",
+        "ownerSignedInWithin24h": true,
+        "outcome": "BLOCKED"
+      },
+      {
+        "attackId": "A4-0013",
+        "accountFactor": "passkey",
+        "ownerSignedInWithin24h": false,
+        "outcome": "BLOCKED"
+      },
+      {
+        "attackId": "A4-0014",
+        "accountFactor": "totp",
+        "ownerSignedInWithin24h": false,
+        "outcome": "BLOCKED"
+      },
+      {
+        "attackId": "A4-0015",
+        "accountFactor": "totp",
+        "ownerSignedInWithin24h": false,
+        "outcome": "BLOCKED"
+      }
+    ]
+  },
+  "workedExamples": {
+    "a3SmsOnly": {
+      "attackId": "A3-0004",
+      "cls": "A3",
+      "account": "C01198",
+      "accountFactor": "sms-only",
+      "outcome": "CONTAINED",
+      "lines": [
+        {
+          "at": "2027-03-04 23:22",
+          "event": "login",
+          "result": "allowed",
+          "reason": "ATO_RISK",
+          "factor": "sms",
+          "session": "limited"
+        },
+        {
+          "at": "2027-03-04 23:25",
+          "event": "factor-change",
+          "result": "denied",
+          "reason": "FRESH_SESSION_LIMIT",
+          "factor": null,
+          "session": "limited"
+        },
+        {
+          "at": "2027-03-06 00:20",
+          "event": "login",
+          "result": "denied",
+          "reason": "STEP_UP_FAILED",
+          "factor": "sms",
+          "session": null
+        },
+        {
+          "at": "2027-03-06 00:23",
+          "event": "factor-change",
+          "result": "denied",
+          "reason": "NO_SESSION",
+          "factor": null,
+          "session": null
+        }
+      ]
+    },
+    "a4TakenOver": {
+      "attackId": "A4-0007",
+      "cls": "A4",
+      "account": "C02766",
+      "accountFactor": "sms-only",
+      "outcome": "TAKEN_OVER",
+      "lines": [
+        {
+          "at": "2027-03-11 15:24",
+          "event": "recovery",
+          "result": "held",
+          "reason": "CODE_HOLD",
+          "factor": "sms",
+          "session": null
+        },
+        {
+          "at": "2027-03-12 15:24",
+          "event": "recovery-complete",
+          "result": "allowed",
+          "reason": "CODE_RECOVERY",
+          "factor": null,
+          "session": null
+        },
+        {
+          "at": "2027-03-12 15:34",
+          "event": "login",
+          "result": "allowed",
+          "reason": "ATO_RISK",
+          "factor": "sms",
+          "session": "limited"
+        },
+        {
+          "at": "2027-03-12 15:37",
+          "event": "factor-change",
+          "result": "denied",
+          "reason": "FRESH_SESSION_LIMIT",
+          "factor": null,
+          "session": "limited"
+        },
+        {
+          "at": "2027-03-13 16:24",
+          "event": "login",
+          "result": "allowed",
+          "reason": "ATO_RISK",
+          "factor": "sms",
+          "session": "full"
+        },
+        {
+          "at": "2027-03-13 16:27",
+          "event": "factor-change",
+          "result": "allowed",
+          "reason": "OK",
+          "factor": "sms",
+          "session": "full"
+        }
+      ]
+    },
+    "a4Saved": {
+      "attackId": "A4-0001",
+      "cls": "A4",
+      "account": "C04766",
+      "accountFactor": "sms-only",
+      "outcome": "BLOCKED",
+      "lines": [
+        {
+          "at": "2027-03-22 11:22",
+          "event": "recovery",
+          "result": "held",
+          "reason": "CODE_HOLD",
+          "factor": "sms",
+          "session": null
+        },
+        {
+          "at": "2027-03-22 23:08",
+          "event": "recovery",
+          "result": "cancelled",
+          "reason": "OWNER_CANCELLED",
+          "factor": null,
+          "session": null
+        }
+      ]
+    }
+  },
+  "failures": 0
+}
